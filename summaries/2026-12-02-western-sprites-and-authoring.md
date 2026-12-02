@@ -119,9 +119,17 @@ AMBITION_SHARED_PARTS_TEST_LIBRARY=/tmp/train-shared/library.json WGPU_BACKEND=v
     the_train_robbers_shared_page_lives_as_long_as_either_form -- --ignored --nocapture
 ```
 
-Omit `AMBITION_SHARED_PARTS_TEST_LIBRARY` for the stock control.
-The trial uses Vulkan llvmpipe. Hardware frame cost and the normal
-publication path still need a check.
+The original app test at Ambition `4410613c3` supports the stock control
+without `AMBITION_SHARED_PARTS_TEST_LIBRARY`. The trial uses Vulkan
+llvmpipe. Hardware frame cost still needs a check.
+
+### Selected Train Robber bundle
+
+Generate the pair with `./scripts/regen/sprites.sh --target train_robber_robot`.
+The normal publisher selected bundle `133da44c` in generation `0f7d9319`.
+It records source inputs and products for both forms. The 20 part files
+match the comparison library byte for byte. The 32 other bundle members
+match the previous separate bundles, including the review images.
 
 ## Director preview
 
