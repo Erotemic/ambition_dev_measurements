@@ -62,9 +62,66 @@ in the same directories.
 python -m ambition_sprite2d_renderer.devtools.part_page_sharing first_parts.ron second_parts.ron
 ```
 
-Use Train Robber for a first game trial. Measure both the one-form
-entry and the change of form that uses both. Check the draw result
-and readiness during the change and when the unused form retires.
+### Train Robber game trial
+
+The comparison library shares one physical page and keeps one private
+page for each form. At each tier, the new tables keep the source part
+indices, sizes, pivots, draws and other metadata. The builder checks all
+source RGBA samples and one texel of adjacent samples on each side of
+every rectangle. It uses the same source library for the other assets.
+
+```sh
+tools/ambition_sprite2d_renderer/.venv/bin/python scripts/measure/shared_part_pages_candidate.py \
+  game/ambition_content_library/library.json /tmp/train-shared train_robber train_robber_robot
+```
+
+The selected source generation was `ff0dd58d`. The trial selected
+`06667511`. Both include the same authored Frontier rooms and dialogue.
+The selected file totals use the actual library members. This does not
+measure the compressed installer.
+
+| Tier | Original runtime files (bytes) | Trial runtime files (bytes) |
+| --- | ---: | ---: |
+| Full | 10,412,657 | 8,383,767 |
+| Half | 1,534,756 | 1,098,698 |
+| Quarter | 699,463 | 526,774 |
+| Potato | 234,415 | 214,603 |
+
+A Medium capture in Frontier Sprocket Row used Vulkan llvmpipe
+at 960 by 540. The player stood beside the train. The normal wear
+requests took effect at simulation ticks 90 and 330. Each run captured
+nine frames at 60-tick intervals from tick 60 through 540. The game
+selected identical animation rows and frame indices in both runs.
+The maximum readback difference was two values in one 8-bit color
+channel. At most 169 pixels differed in a screenshot.
+
+```sh
+AMBITION_QUALITY_PROFILE=medium xvfb-run -a target/debug/capture_scene \
+  frontier_sprocket_row player /tmp/train.png 960x540 \
+  --player-beside train_robber@45 --at-tick 60 --frames 9 --stride 60 --art-snapshot \
+  --wear train_robber=train_robber_robot@90 --wear train_robber_robot=train_robber@330
+```
+
+Add `--library /tmp/train-shared/library.json` for the trial.
+
+The Ultra app test used prepared GPU page identities in the normal
+room and render loop. It observed several drawn frames in each
+transform. Each frame used prepared pages. After each transform,
+the test retired the unused form through the character asset table.
+Its private page left the preparation set. The worn form kept its
+prepared pages. In the trial, both forms used the same shared page
+identity. The two forms together used 13,858,816 bytes instead of
+21,416,960 bytes.
+
+```sh
+AMBITION_SHARED_PARTS_TEST_LIBRARY=/tmp/train-shared/library.json WGPU_BACKEND=vulkan \
+  cargo test --locked -p ambition_app --test app_it \
+    the_train_robbers_shared_page_lives_as_long_as_either_form -- --ignored --nocapture
+```
+
+Omit `AMBITION_SHARED_PARTS_TEST_LIBRARY` for the stock control.
+The trial uses Vulkan llvmpipe. Hardware frame cost and the normal
+publication path still need a check.
 
 ## Director preview
 
