@@ -66,3 +66,26 @@ The accepted generation was
 for all six runs. An earlier identical rewrite triggered a content-watch
 event during a Medium capture. The publication-store test checks the file
 identity and modification time on the no-op path.
+
+## Equipment and visual lineage
+
+The accepted Pirate Admiral bundle binds 16 Roo tracks over 576 shared
+frames. The largest position spread is 0.26 sheet pixels. The sword, watch,
+and cord each spread at most 0.23 pixels. The atlas and the part draw
+program match the comparison bundle byte for byte. Two maintained review
+looks render with the archive absent. The reviewed census has 10 lineages
+and 29 eras.
+
+The Medium Scout capture exercised up, down, and back attacks with a pool
+noodle in each facing. Each take contained four sampled active frames.
+Each strike ID, position, half extent and action tick matched the capture
+from before the pose change.
+
+## Sprite benchmark check
+
+The updated matrix ran one actor through the ECS case, a single view, two
+views and a small render target on llvmpipe with Vulkan. All render cases
+reported 584,192 bytes of Full part images and zero baked bytes. The direct
+path allocated zero composition bytes. The composed path allocated 663,552
+bytes across its two targets. The run records image dimensions and frame
+work. Hardware memory and frame cost require the hardware matrix.
