@@ -176,11 +176,49 @@ Set `AMBITION_PROFILE_CENSUS=1` and
 `AMBITION_QUALITY_PROFILE=ultra`. Run
 `capture_scene central_hub_complex player out.png 960x540 --warmup 330`.
 Add `--open-menu map@90` for the second run. The camera census identifies
-the active Cube camera. The image census reports decoded texture payload.
-It does not include all driver or render-pass allocations.
+the active Cube camera. This command opens the menu but omits `--include-ui`,
+so the Cube camera does not draw to the capture image. The image census
+reports decoded texture payload. Use the 1440p test for the textures
+allocated when the Cube camera draws.
 
 The four Full triangle-ring pages used 161,435,320 bytes in both runs.
 The ring is the largest image allocation by asset in these samples.
+
+## Ultra Cube render textures at 1440p
+
+Use the same Hub content and Vulkan llvmpipe. The test used a cached debug
+executable with six pack and library manifests from `0dd5540ab`. The installed
+art library supplied the PNGs. Use the same arguments for both captures and
+add `--open-menu map@90` for the Map view.
+
+```sh
+AMBITION_PROFILE_CENSUS=1 AMBITION_QUALITY_PROFILE=ultra WGPU_BACKEND=vulkan \
+  RUST_LOG=warn,wgpu_core::device::global=trace \
+  capture_scene central_hub_complex player out.png 2560x1440 --warmup 330 --include-ui
+```
+
+Sum each live WGPU texture descriptor at the first shot request. Include
+all mip levels, layers and samples. Match create and drop events by texture
+ID and generation. Count render attachments by the descriptor usage flag.
+
+| View | Live textures | Render attachments (MiB) | Other textures (MiB) | Total (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| Gameplay | 401 | 57.69 | 451.31 | 509.00 |
+| Cube Map | 405 | 111.75 | 451.87 | 563.62 |
+
+The Map added 54.63 MiB. Its 2560 × 1440 depth texture used 14.06 MiB.
+Bevy 0.19.1 also created a 24 MiB point-light shadow cubemap, a 16 MiB
+directional and spot shadow array, and a 1 KiB cluster texture. The Cube
+uses unlit materials. Bevy allocates at least one shadow slot at the
+configured size when a 3D view is active, even with zero shadow lights.
+The other textures increased by 0.56 MiB. Both runs kept the four Full
+gate-ring pages, which used 153.96 MiB.
+
+The capture uses one raster sample. A 32-bit depth target at 1440p with
+Ultra's four samples has 56.25 MiB of logical storage if allocated at that
+size. The trace describes textures in the offscreen capture. To explain
+the native reservation, measure the windowed game on hardware. Include
+swapchain images, graphics buffers, and allocator pools in that test.
 
 ## Frame regions for exact texture copies
 
