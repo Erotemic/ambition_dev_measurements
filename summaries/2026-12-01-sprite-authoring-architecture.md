@@ -141,6 +141,26 @@ placements matching across 180 tween and 1,728 transition samples. Naga
 retained 4,342 draws and its atlas area. Their reported changed replay
 frames passed the existing tolerance; the 717 authored frames matched.
 
+### Spline sampling on a part cache hit
+
+Call each registered target's sheet renderer in a new Python process per
+revision. Use `cProfile` and count calls to `catmull_rom_path` for each
+sheet build. Renderer `7d86f20b` moves contour and stroke sampling into
+the part scene. The scene samples when it paints a raster. Local commit
+`8ed3d5c5` also applies the operation to the flight birds and bears.
+
+| Target | Calls before | Calls after |
+| --- | ---: | ---: |
+| Green Iguana | 5,397 | 349 |
+| Winged Kobold | 18,486 | 181 |
+| Andean Condor | 15,104 | 671 |
+| Cave Bear | 1,296 | 241 |
+
+Strict parity matched all 98 files from 14 targets. The files included
+canonical previews, part pages, part tables, and sheet and actor metadata.
+The quality publisher prepared Green Iguana and Winged Kobold in an
+isolated store. The freshness check found complete evidence for both.
+
 ## Motion and attachment correctness
 
 Values are reported maxima in frame pixels (px) unless otherwise specified.
