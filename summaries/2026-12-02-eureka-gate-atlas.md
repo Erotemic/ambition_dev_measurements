@@ -159,3 +159,50 @@ The installed app passed with both library selections on Vulkan llvmpipe.
 The ring used 53,821,952 bytes at Ultra with the candidate and 161,435,320
 bytes with the baked control. Both used 738,000 bytes at Potato. The stock
 game selection still uses the baked ring. Hardware timing remains open.
+
+## Ultra Hub and Cube
+
+The game content at Ambition `0dd5540ab` includes the three Hall exhibits
+and their foyer. The debug capture tool started in `central_hub_complex`.
+It ran on Vulkan llvmpipe at 960 by 540. Both runs reached the screenshot
+and reported zero images waiting for GPU preparation.
+
+| View | Images in census | Image payload (MB) |
+| --- | ---: | ---: |
+| Gameplay | 385 | 475.7 |
+| Cube on the Map page at tick 90 | 397 | 477.1 |
+
+Set `AMBITION_PROFILE_CENSUS=1` and
+`AMBITION_QUALITY_PROFILE=ultra`. Run
+`capture_scene central_hub_complex player out.png 960x540 --warmup 330`.
+Add `--open-menu map@90` for the second run. The camera census identifies
+the active Cube camera. The image census reports decoded texture payload.
+It does not include all driver or render-pass allocations.
+
+The four Full triangle-ring pages used 161,435,320 bytes in both runs.
+The ring is the largest image allocation by asset in these samples.
+
+## Frame regions for exact texture copies
+
+The same Full bundle `1e56848f` has eight idle frames and 30 charge
+frames. A second packing trial used the first frame of each row as its
+base. It found the pixels that change in any frame of that row. It grouped
+adjacent changed pixels in rectangles and merged rectangles when the
+added area was at most 128 texels. Both rows used 21 rectangles. The
+current frame replaces a rectangle only when its bytes differ from
+the base.
+
+The trial stored 215 distinct crops, including the two bases. The packed
+pages used 22,704,688 RGBA bytes. A 1280 by 1280 output costs 6,553,600
+bytes for each independent frame in use. The total for the source pages
+and one output was 29,258,288 bytes. The current baked sheet uses
+161,435,320 bytes. The previously tested direct-part candidate uses
+53,821,952 bytes and needs no output image for the direct path.
+
+The probe rebuilt all 38 logical frames from the packed pages and
+compared every RGBA byte. It restored source RGB at transparent pixels
+before the copy. The worst case copies a base and 21 rectangles. The
+idle and charge rows average 16.38 and 12.83 rectangle copies, respectively.
+Measure copy and synchronization time, concurrent output count, and
+readback at game scale before selecting this path. The existing prop
+sample inset must still give the same result.

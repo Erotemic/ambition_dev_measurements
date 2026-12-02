@@ -28,6 +28,44 @@ first idle frame of its form. Both use 0.5 world px per part pixel. The Medium
 captures used llvmpipe. The test used the normal Frontier conversations and
 changed each body to its second form and back.
 
+## Shared pages for the two forms
+
+The trial used the published library generation `ff0dd58d`. It gives
+each family one page for exact shared rasters and one private page for
+each form. The draw tables and pivots stay with their forms. It compares
+the full RGBA of each crop after packing with the original crop.
+
+| Family | Tier | Shared crops | Two forms today (MiB) | Shared and private pages (MiB) |
+| --- | --- | ---: | ---: | ---: |
+| Mechanical Bull | Full | 263 | 7.090 | 4.285 |
+| Mechanical Bull | Half | 263 | 1.883 | 1.161 |
+| Mechanical Bull | Quarter | 263 | 0.537 | 0.335 |
+| Mechanical Bull | Potato | 245 | 0.067 | 0.040 |
+| Train Robber | Full | 426 | 20.425 | 13.217 |
+| Train Robber | Half | 426 | 5.451 | 3.497 |
+| Train Robber | Quarter | 426 | 1.541 | 1.006 |
+| Train Robber | Potato | 343 | 0.173 | 0.090 |
+
+The Full locomotive alone uses 11,277,056 bytes today and 11,285,504
+bytes with the split. The robot alone goes from 10,139,904 to
+10,081,280 bytes. The Bull's quadruped alone goes from 4,096,512 to
+4,223,232 bytes. Its minotaur goes from 3,338,240 to 3,334,368 bytes.
+Each form would need two page loads. The two Train Robber forms save
+7,558,144 bytes together. These counts exclude driver overhead and
+texture decode time.
+
+Run the measurement in the sprite renderer environment. Pass the two
+selected `*_parts.ron` files at one tier, with their published pages
+in the same directories.
+
+```sh
+python -m ambition_sprite2d_renderer.devtools.part_page_sharing first_parts.ron second_parts.ron
+```
+
+Use Train Robber for a first game trial. Measure both the one-form
+entry and the change of form that uses both. Check the draw result
+and readiness during the change and when the unused form retires.
+
 ## Director preview
 
 Measure three pairs of cold processes with the normal canonical command.
