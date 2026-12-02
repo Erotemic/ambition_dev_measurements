@@ -170,6 +170,44 @@ for all six runs. An earlier identical rewrite triggered a content-watch
 event during a Medium capture. The publication-store test checks the file
 identity and modification time on the no-op path.
 
+## Publication history search
+
+The Train Robber pair publication spent 348.65 s on the history search.
+It checked 25,480 bundle IDs. Of these, 25,476 belonged to other units.
+The next measurement searched the same store for an unowned unit. The
+store held 25,482 bundle IDs and selected generation `0f7d9319`.
+Each run checked all 25,482 IDs and found zero candidates.
+
+Run `scripts/benchmark_publication_history.py --store <store> --repeat 3`
+from the sprite renderer. This uses the coordinator's normal history search.
+For the baseline, call `select_reusable` from `e8afaf37` with the same store,
+the `benchmark_no_such_target` unit and the default build mode. Time the
+search after the process reads the selection. The host used Python 3.12.3,
+12 logical CPUs and a shared virtiofs store. Filesystem cache and host load
+varied between runs.
+
+| Series | Renderer | Three search times (s) | Median (s) |
+| --- | --- | ---: | ---: |
+| Initial | `e8afaf37`, serial | 363.85, 30.04, 42.83 | 42.83 |
+| Initial | `86962771`, eight readers | 68.01, 16.18, 9.28 | 16.18 |
+| Follow-up | `e8afaf37`, serial | 48.71, 116.26, 79.55 | 79.55 |
+| Follow-up | `79c162db`, adaptive | 48.32, 40.07, 39.29 | 40.07 |
+
+Some follow-up runs overlapped. The adaptive version used eight readers
+in all three shared-store runs.
+
+On local ext4, a synthetic store with 2,049 IDs gave median search times of
+50.76 ms with serial reads and 225.39 ms with eight readers. Commit
+`79c162db` measures the first eight tail reads. It uses serial reads when
+the sample takes less than one millisecond. This version took 53.88 ms in
+the local test (50.40–60.33 ms). All three local runs used serial reads.
+
+The parallel path issues up to 64 tail reads at a time. Both paths check
+results in bundle ID order. Before reuse, a candidate must pass manifest,
+recipe and payload checks. The ordinary Train Robber request checked the
+current bundle in 1.02 s, with zero history reads, and kept generation
+`0f7d9319`.
+
 ## Equipment and visual lineage
 
 The accepted Pirate Admiral bundle binds 16 Roo tracks over 576 shared
