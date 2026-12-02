@@ -131,6 +131,44 @@ It records source inputs and products for both forms. The 20 part files
 match the comparison library byte for byte. The 32 other bundle members
 match the previous separate bundles, including the review images.
 
+### Selected Mechanical Bull bundle
+
+Run `./scripts/regen/sprites.sh --target mechanical_bull_minotaur`.
+The normal publisher built both forms and selected bundle `c53a01f2` in
+generation `f1a7a4e2`. The 20 part files match the comparison library
+`61d15ac4` byte for byte. The other 32 products match the previous
+separate bundles in `ba60c205`, including all review images.
+
+| Tier | Separate atlas bytes in RGBA8 | Shared atlas bytes in RGBA8 | Separate runtime file bytes | Shared runtime file bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 7,434,752 | 4,493,280 | 6,247,641 | 4,939,637 |
+| Half | 1,974,016 | 1,217,036 | 752,120 | 491,434 |
+| Quarter | 563,200 | 350,968 | 337,020 | 244,260 |
+| Potato | 70,144 | 42,032 | 130,162 | 120,048 |
+
+At Full, the bull alone changes from 4,096,512 to 4,223,232 atlas bytes.
+The minotaur alone changes from 3,338,240 to 3,334,368 bytes. The normal
+Ultra app test in Frontier Livery drew successive transform frames in
+both directions and found the same prepared page in both forms. When
+the test retired a form, its private page left GPU preparation and the
+other form kept all its pages.
+
+The Medium scene capture used Vulkan llvmpipe at 960 by 540. It ran in
+Frontier Livery at ticks 60 through 540 with stride 60. The player stood
+65 world pixels beside the bull. Wear requests ran at ticks 90 and 330.
+Both versions selected the same rows and frame indices. The control and
+the shared trial used local libraries made from the same selection. They
+differed by at most two values in an 8-bit color channel and at most 69
+pixels in a frame. Another control used the normal library path. The
+two control paths differed by up to 17 values at isolated pixels, so
+the comparison uses the local library path in both runs.
+
+The Asset Inspector read both 49-frame transform clips and composed
+the first, middle, and final frames. Regenerating the other form reused
+the selected bundle. The freshness check found zero defects and complete
+conversion evidence. Hardware timing and installed package size remain
+open.
+
 ## Director preview
 
 Measure three pairs of cold processes with the normal canonical command.
