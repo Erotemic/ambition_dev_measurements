@@ -73,8 +73,67 @@ size. Each stored rectangle also had the same source bytes in the one-pixel
 margin used for bilinear samples at internal cuts. The 15-draw layout used
 64% less texture payload than the Full sheet.
 
-This test used offline packing. Runtime sampling and frame time still need
-measurements. The runtime already reads the inside rect of a stored image.
-The publisher must keep the adjacent samples outside that rect. A quality
-tier must resize the whole frame before it makes the cuts. The current
-part converter resizes each rectangle separately.
+This test used offline packing. The runtime reads the inside rect of a
+stored image. The publisher must keep the adjacent samples outside that
+rect. Make the cuts after the quality converter supplies the complete
+frame. The current part converter resizes each rectangle separately.
+
+## Stable cuts across the four tiers
+
+The probe used the 15-cut layout for all four tiers. It gave a part one
+index across all tiers and reused identical stored rectangles within each
+tier. It reproduced the alpha and covered RGB of all 152 frames and the full
+RGBA samples at each internal cut. This probe used the sheet frames before
+the game applied its sample inset.
+
+| Tier | Unique rectangles | RGBA MiB |
+| --- | ---: | ---: |
+| Full | 203 | 55.696 |
+| Half | 262 | 16.711 |
+| Quarter | 263 | 4.472 |
+| Potato | 273 | 0.410 |
+
+## Full comparison through the renderer
+
+The game samples two texels inside the baked frame. It stretches that
+region to the trim size. The Full candidate clips its rectangles to that
+region and applies the same stretch to the quads. It uses one 3968 × 3391
+page, or 51.329 MiB. The source is bundle
+`1e56848f0afe483674b207546fedb4463adc0f53bab021f5bc484205dbdc69a9`.
+
+Build the local comparison library with `scripts/measure/eureka_gate_atlas_candidate.py`.
+Give it the Full `triangle_gate_ring_spritesheet.ron` from that bundle and a
+new output directory. Use the sprite renderer Python environment. Set
+`AMBITION_CONTENT_LIBRARY` to the output `library.json` for both examples.
+
+```sh
+cargo run --locked -p ambition_render --example rigged_sprite_parity --features capture -- \
+  --target triangle_gate_ring --centre-anchored --scale 0.225 --out /tmp/eureka-parity
+cargo run --locked -p ambition_render --example rigged_sprite_bench -- \
+  --target triangle_gate_ring --render --baked --actors 1 --actor-width 576 \
+  --clip charge --frames 300 --warmup 120 --moving 1
+```
+
+Bevy drew all 38 frames at each of three widths on Vulkan llvmpipe. The
+288-pixel width matches the gate in Eureka Court at one screen pixel per
+world unit. The other widths were 433 and 1280 pixels. No channel differed
+by more than 1 in the 8-bit readback. Rounding the stretch to four decimal
+places increased this difference to 5 at 433 and 1280 pixels.
+
+The moving test measured 300 frames per path after 120 warm-up frames.
+The bench camera drew the 576-unit actor at 288 pixels. The values below
+are the medians of three runs on the same adapter. The main pass includes
+the full transparent pass for the view.
+
+| Path | Texture ready (ms) | Frame median (ms) | Frame p95 (ms) | Main pass (ms) | Batches |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baked | 386.0 | 6.96 | 9.27 | 0.657 | 1 |
+| Direct parts | 197.6 | 7.13 | 9.78 | 0.572 | 1 |
+
+One two-view run had two batches for each path. The frame medians were
+18.52 ms baked and 17.63 ms direct. The gate frame exceeds the largest
+impostor cell. Only the direct part path applies to this candidate.
+
+The local library keeps both representations for comparison. The game
+still selects the baked ring. Hardware timing, gate phase and overlay
+checks, and live changes between the two representations remain open.
