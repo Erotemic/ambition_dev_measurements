@@ -169,6 +169,33 @@ the selected bundle. The freshness check found zero defects and complete
 conversion evidence. Hardware timing and installed package size remain
 open.
 
+## Transform bundle freshness and replay cost
+
+Rebuild both transform pairs with two workers in an empty store. The
+workspace renderer used Python 3.12.3 and Pillow 12.3.0. The Bull pair
+took 137.1 s and the Train Robber pair took 257.3 s. The two workers
+overlapped. Compare SHA-256 for every member with the installed selection.
+All 104 runtime and review files matched across the four quality tiers.
+The installed bundles now select `b7d1b3be` and `a207aaff`. The scoped
+freshness check passed with complete conversion evidence. A build with
+Pillow 12.2.0 produced the same bytes and a different toolchain record.
+
+| Form | Near-share replay (s) | Source repaint inside replay (s) |
+| --- | ---: | ---: |
+| Mechanical Bull | 40.25 | 33.08 |
+| Minotaur | 33.78 | 27.85 |
+| Train Robber | 72.98 | 61.55 |
+| Train Robber robot | 61.64 | 51.63 |
+
+An isolated probe resized each supersampled source frame twice with
+Lanczos. The trial cropped clear canvas to the whole output grid with six
+output pixels of filter margin on each edge. It pasted the reduced crop
+back into the original output dimensions. All 1,362 RGBA frames matched.
+The sum of resize times was 53.89 s for the full canvas and 21.14 s for the
+crop on Pillow 12.2.0. The time includes the bounds check, crop, and paste.
+A separate sample of 560 generated inputs matched on Pillow 12.3.0. The
+probe measured the resize step. Publication still uses the full canvas.
+
 ## Director preview
 
 Measure three pairs of cold processes with the normal canonical command.
