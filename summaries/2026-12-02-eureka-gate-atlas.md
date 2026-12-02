@@ -134,6 +134,28 @@ One two-view run had two batches for each path. The frame medians were
 18.52 ms baked and 17.63 ms direct. The gate frame exceeds the largest
 impostor cell. Only the direct part path applies to this candidate.
 
-The local library keeps both representations for comparison. The game
-still selects the baked ring. Hardware timing, gate phase and overlay
-checks, and live changes between the two representations remain open.
+## Live gate and quality changes
+
+Run `scripts/measure/eureka_gate_atlas_candidate.py` with the same Full
+sheet and `--live game/ambition_content_library` to make a game library
+for the room test. The new library selects the part atlas at Full. All 18
+quality-variant files have the same digests as the source selection.
+
+```sh
+AMBITION_EUREKA_TEST_LIBRARY=/tmp/eureka-live/library.json WGPU_BACKEND=vulkan \
+  cargo test --locked -p ambition_app --test app_it \
+  eureka_gate_keeps_drawable_pages_during_a_quality_change -- --ignored --nocapture
+```
+
+The test opens a connection to the orbital dock from Eureka Court. It
+checks the charge frame against the simulation phase and holds the gate
+halfway through opening. During an Ultra to Potato to Ultra switch, the
+same ring and glyph entities draw from prepared pages. The test checks the
+part slots against the current frame and the glyphs above the ring. It
+waits for the old pages to retire, then resumes the simulation and checks
+that the open gate returns to its idle row.
+
+The installed app passed with both library selections on Vulkan llvmpipe.
+The ring used 53,821,952 bytes at Ultra with the candidate and 161,435,320
+bytes with the baked control. Both used 738,000 bytes at Potato. The stock
+game selection still uses the baked ring. Hardware timing remains open.
