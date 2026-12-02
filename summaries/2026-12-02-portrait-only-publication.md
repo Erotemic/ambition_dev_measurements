@@ -18,3 +18,21 @@ Of the 22 artifacts, only the four portrait PNGs changed. A separate
 Its full-quality PNG and RON matched the edited worker outputs. Other local
 renders overlapped these runs. Compare multiple isolated runs before using
 these times to judge a small speed change.
+
+## Accepted sheet reuse
+
+Publish the edited job normally after one full build has recorded its sheet
+inputs. Compare with `--force` on the same edited snapshot. These wall times
+include discovery, validation with the game parser, and selection in a private
+store.
+
+| Target | Normal, seconds | Forced, seconds |
+| --- | ---: | ---: |
+| Alice | 18.09 | 187.23 |
+| Architect | 2.88 | 7.41 |
+
+Both runs for each target selected an identical bundle with 22 artifacts and
+the same source record. The four portrait PNGs changed from the original
+build. A copied selection with 4,229 bundles and 25,676 historical keys
+published the same edited Alice bundle in 33.98 s, including 4.30 s of history
+lookup. The selected bundle for every other target stayed the same.
