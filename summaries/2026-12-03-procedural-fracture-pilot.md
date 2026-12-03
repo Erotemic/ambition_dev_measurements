@@ -106,6 +106,9 @@ failure found a new resource in the visible composition. The backend
 selection now uses the existing physics settings. The resource audit
 passed on the corrected visible app, together with the Cut Rope cue and
 persistent pickup tests.
+The final pickup schedule passed seven tests for room return, save and
+load, and forced rollback. The renderer-only tests passed all six cases.
+The rigid adapter passed all 16 tests with its explicit installer.
 
 The eight changed worlds pass LDtk schema validation. The census found
 31 previous breakable platform and pogo placements with their banners.
