@@ -46,6 +46,10 @@ The mean largest channel difference was 0.014. See
 An isolated olive jar burst changes 2,408 interior window pixels from
 the same view without the burst. See `portal-preview.png` and
 `portal-preview-control.json`.
+`lab-ceramic-rolled.0001.png` shows a native pot break at 22 degrees of
+camera roll. In `rope-cut.0004.png`, the player has cut the rope and the
+anvil strikes the Behemoth. Six new debris meshes start at the landing.
+The capture uses the visible application with Avian off.
 
 The renderer fixture uses two atlas pages on one non-breakable prop. Its
 pieces keep the same poses and handles when cameras join, deactivate,
@@ -69,6 +73,9 @@ The visible game uses swept motion on the current room geometry. The
 optional Avian feature keeps the isolated physics harness. Authored
 fracture rows use the same swept path and reuse their atlas frames.
 An author can use a room that has only intact art with the same override.
+The existing physics settings select swept admission when the fracture
+renderer is installed. The rigid adapter is available to isolated hosts
+with supported block floors.
 
 ## Native play
 
@@ -81,6 +88,11 @@ uses the native pickup system and an empty second room as its control.
 The timed barrel stays broken on an early room return. A return after the
 deadline permits a new break and a second two-coin pickup. The silver
 route pays five coins at Low and Medium.
+The persistent wall test collects a stackable health cell, loads the
+save, and finds the wall spent and the item in the bag. The five script
+factory tests include malformed material and reward fields and an edit
+that changes the size of new props. Four effect-quarantine tests and the
+two-live-room rollback test also passed.
 
 The forced-rollback combat test passed after the Avian feature was removed
 from the visible default. All four runtime rollback schema checks passed
