@@ -52,6 +52,33 @@ Avian, and Bevy PBR. The default app includes all three. The current
 `ambition_sim_view`, which both reads the breakable component and links the
 actor and session crates. The renderer by itself excludes Avian and PBR.
 
-The bound target store had no debug or release game executable at intake.
-Burst timing, collision body census, and live texture residency still need
-measurement with the legacy path. The table measures publication products.
+## Visible legacy burst
+
+Ran `capture_scene` from the tree at `ddd5f121f` with the legacy piece
+rows and Avian still available. Used Linux desktop through Xvfb and the
+Mesa llvmpipe Vulkan CPU adapter. Used Medium, a 640 × 360 plane view,
+`science_mine_pocket`, a fixed camera at (534, 425), and a 48 × 112
+seam preview at tick 65. All runs measured ticks 48 through 135.
+The values are wall-clock milliseconds between frames, with one run per
+condition. They include drawing and the simulation.
+
+| Burst | Frame 65 | Frames 65–67 median / max | Frames 70–120 median / p95 | Peak pieces / accents / floor |
+|---|---:|---:|---:|---:|
+| Dormant | 25.59 | 25.59 / 28.82 | 24.35 / 28.29 | 0 / 0 / 0 |
+| 1 legacy | 27.06 | 32.78 / 32.92 | 23.99 / 25.93 | 4 / 12 / 5 |
+| 10 legacy | 29.22 | 30.02 / 32.83 | 24.47 / 30.07 | 24 / 36 / 5 |
+| 50 legacy | 28.46 | 31.55 / 33.22 | 23.95 / 26.88 | 24 / 36 / 5 |
+| 1 automatic, initial | 28.22 | 28.22 / 33.06 | 23.52 / 25.22 | 6 / 12 / 0 |
+
+The asset registry held 262–263 images just before tick 65. Each run
+kept the same image count at the burst and at tick 135. The legacy
+single-burst run reported 69.2 MB in the room's global image census
+at exit. The Medium seam page had finished drawing before the burst.
+All 24 legacy pieces in each heavy run were still live at tick 135.
+The automatic shot showed the same vein texture on moving geometric
+pieces. It still used ballistic motion at this revision.
+
+The image counts include the full application. The sample has no separate
+GPU timing, Android timing, or per-burst memory measurement. The single
+runs do not establish a performance change. Capture images and raw logs
+are in `target/procedural-fracture-captures/` in the source checkout.
