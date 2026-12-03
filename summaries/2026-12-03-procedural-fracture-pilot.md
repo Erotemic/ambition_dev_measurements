@@ -61,6 +61,20 @@ or one lethal hit. Room rewind restores the source and removes its pieces.
 The card test keeps two viewports and releases the plane when the output
 switches.
 
+The follow-up recordings are in
+`target/procedural-fracture-completion-captures/`. The four-second
+`lab-route.mp4` shows movement and attacks at normal camera scale.
+`fracture-contact-sheet.png` shows the intact objects, impacts,
+and settling pieces from four real hits.
+Frames 0003 and 0007 of `glass` show the impact and settling in the
+plane and card views together. Frames 0000, 0003, and 0007 of `wood`
+show the intact crate, the impact, and the settling cut pieces in the
+oblique view. Frame 0003 of `votive` shows the jar break and its coin
+on the exploration route. The `mine-low` and `mine-high` runs use the
+same controls in Sample Stope. The break admits four planes at Low and
+six at High. The adapter uses swept motion in both because that room
+has collision outside the rigid backend's supported geometry.
+
 ## Compositions
 
 The normal and build feature graph of `ambition_app_tools --features sim`
@@ -71,14 +85,19 @@ The executable built with `ambition_app_tools --features capture` has
 the plane and card renderer, with no Avian dependency. The assembled
 facade keeps the existing native breakable owner.
 The browser and Android feature graphs also resolve without Avian.
+The assembled browser library passes `cargo check` for
+`wasm32-unknown-unknown` with `web_served_assets`.
 
-The visible game uses swept motion on the current room geometry. The
-optional Avian feature keeps the isolated physics harness. Authored
-fracture rows use the same swept path and reuse their atlas frames.
+The visible game uses swept motion by default. The optional Avian
+adapter moves pieces that the fracture renderer already admitted. The
+same plan supplies the pose, fade, and atlas frame for both backends.
 An author can use a room that has only intact art with the same override.
-The existing physics settings select swept admission when the fracture
-renderer is installed. The rigid adapter is available to isolated hosts
-with supported block floors.
+The adapter accepts at most four pieces in rooms with at most eight
+static solid boxes. Room changes and time changes return those pieces to
+swept motion. Avian applies gravity at each body's position in its own
+room. The tests use crossed room gravity, a thin floor, a floor-absent
+control, a live floor removal, a rewind of one of two rooms, and a
+single step during a pause. The final physics crate run passed 14 tests.
 
 ## Native play
 
@@ -108,7 +127,26 @@ passed on the corrected visible app, together with the Cut Rope cue and
 persistent pickup tests.
 The final pickup schedule passed seven tests for room return, save and
 load, and forced rollback. The renderer-only tests passed all six cases.
-The rigid adapter passed all 16 tests with its explicit installer.
+
+The follow-up run of
+`cargo test -p ambition_app --features physics_debris --test app_it -- a_broken_wall_stays_broken`
+passed eight tests. It compares the exact health, pickup positions, lock,
+and wallet results at Low with swept motion and High with rigid motion.
+A partial harvest stays when another participant holds the room live.
+After a new room instance loads, the deposit is full. The death test
+restores a real checkpoint, rebuilds the deposit, and takes back the
+coin from the abandoned attempt. The same share can then be collected.
+The checkpoint test failed before the pickup used the room-owned grant
+rule.
+
+The follow-up also passed 30 assembled behavioral and replay cases
+with Avian off. The breakables tests passed nine cases including an
+invalid reward, two identical placements in different live rooms, and
+two drops from a timed return. A source that retires before commands
+run still produces its one pickup and its one break notification. All
+75 item tests passed after the checkpoint change. The interaction and
+actor runs passed seven and 595 cases. One actor diagnostic is ignored
+by the existing suite.
 
 The eight changed worlds pass LDtk schema validation. The census found
 31 previous breakable platform and pogo placements with their banners.
@@ -164,18 +202,61 @@ burst. See `final-split-budget.log` in the capture folder.
 The measurements use a software renderer. GPU pass timing and native
 mobile and Steam Deck measurements remain open.
 
+## Shared rigid motion
+
+The follow-up captures are in `target/procedural-fracture-completion-captures/`.
+Both Medium preview modes emit six planes and 12 accents from the same
+request. With Avian selected, four of those planes get rigid motion and
+the room gets one compound floor collider. `harvest.0003.png` and
+`harvest.0006.png` show an actual silver hit, the textured pieces, and the
+native coin pickup. The capture reports four active rigid pieces during
+the hit. The visual checks use direct game controls and repeatable
+capture input.
+
+Two paired 50-request runs used Mesa software rendering at 640 × 360.
+The burst was at tick 65 in `breakable_wall_lab_secret`. Each live window
+contains 51 samples, from ticks 70 through 120. Other build and tooling
+jobs were active, so these figures describe the captured runs.
+
+| Motion | Live median, ms | Live p95, ms | Peak planes / accents / rigid pieces / floor |
+| --- | ---: | ---: | ---: |
+| Swept | 33.52–52.63 | 39.72–61.89 | 24 / 36 / 0 / 0 |
+| Avian enabled | 56.90–62.10 | 84.11–104.69 | 24 / 36 / 4 / 1 |
+
+Both modes kept 229 images through the burst. The 24 added meshes and
+materials returned to 26 meshes and eight materials. Tick 158 has no
+live pieces or floor. See `burst-*.log` and `burst-*.frame-ms.json`.
+The Potato performance run reached two meshes and two accents with
+zero rigid bodies. The image count stayed at 225. Tick 158 returned
+to the startup counts. See `potato-budget.log`.
+
+## Audio check
+
+The cue bank passed regeneration checks. The follow-up capture includes
+the material clips in isolation and ceramic and glass breaks mixed with
+the light slash and the strong impact. The four mixes peak between
+−7.59 and −2.22 dBFS. The break stays between −8.58 and +0.11 dB RMS
+relative to the attack. The ceramic break's spectral centroid is 602 Hz.
+The glass break's centroid is 1,558 Hz. See `material-sword-comparison.wav`
+and `audio-measurements.json`. The spectrogram shows the decay of each
+clip. This host has no listening input. Destruction cues use one group
+per listening room. The existing mixer limits overlapping voices in
+that group and gives a heavy break priority.
+
 ## Open checks
 
-The workspace feature-union job stopped at five compile errors in the
-Smash capture host. Its calls to `smash_roster`, `smash_roster_at_levels`,
-and `smash_stage` lack the selected pack argument. The call sites and
-signatures match the source before this task. The default Smash host
-test lane passed.
+The initial workspace feature-union job stopped at old pack selection
+callers. The Smash capture host and controller fixture, the Mary-O
+capture host, and the Sanic keyboard fixture now pass the pack
+generation to those calls.
 
 The isolated compile report test fails when it reads a missing synthesis
-row. The Sandbox schema drift check reports older boss, lift, and NPC
-fields. The field differences are the same as before this task. All eight
-changed worlds passed the world schema validator.
+row. The LDtk tool run from the repository root passed 295 tests. It
+reported the existing boss timing, Sandbox schema drift, missing Hall
+dialogue, and blank intro signage failures. All eight changed worlds
+passed the world schema validator. The sprite tool lane passed all 71
+tests. The quality and sound bank checks passed for the published art
+and cue files.
 
-The cue bank passed regeneration checks. The material audio capture is
-available for listening. A listening review remains open.
+The session-authority check reports a separate optional portal phase in
+`CrossingAdmission`. That optional read is present on upstream main.
