@@ -75,6 +75,36 @@ same controls in Sample Stope. The break admits four planes at Low and
 six at High. The adapter uses swept motion in both because that room
 has collision outside the rigid backend's supported geometry.
 
+## Hobford, Workshop, and the Sandbox shelf
+
+The placement captures are in `target/procedural-fracture-placement/`.
+Frame 0002 of `ceramic-hobford` shows a real strike breaking the
+terracotta pot on the lower street. The other two pots are at the well
+and the inn. `ceramic-workshop` shows a strike breaking the stoneware
+practice jar by the plinth. The Workshop also has a bowl on the loft.
+The footage begins after Scout wakes so that normal controls are
+available. The Intro generator owns all five placements.
+
+The Sandbox lab adds a jumpable shelf with a metal bell, woven bags,
+a crystal deposit, and an authored-cut seam. The end of the shelf
+collapses under a body. Frame 0005 of `lab-stand` shows its native heart
+pickup. The ground floor has a breakable pogo orb west of the spawn.
+The `lab-pogo` run uses a real down attack in the air. The first rebound
+moves Scout up 32.25 pixels in three ticks. The LDtk Float field can
+store whole health values. The Rust loader tests passed all 87 cases.
+The combat fixture sends one hit to the orb in the attacker's room. An
+orb with the same ID in another room receives no hit.
+
+The lab and the room beyond the breakable wall have 23 breakables.
+They include all ten new ceramic shapes. The stoneware jar and footed
+amphora use authored destruction. The other eight vessels use automatic
+geometry. Frame 0002 of `ceramic-jar` and frame 0001 of `ceramic-annex`
+show the authored pieces after a real strike. The sprite renderer passed
+21 ceramic tests. All ten targets have complete quality conversion evidence.
+The sprite source is in `b563d87a`. The map pin is `4d80a14`.
+The semantic map diff shows the placement and sprite changes in these
+rooms. Their collision geometry, doors, and routes stay the same.
+
 ## Compositions
 
 The normal and build feature graph of `ambition_app_tools --features sim`
@@ -130,7 +160,9 @@ load, and forced rollback. The renderer-only tests passed all six cases.
 
 The follow-up run of
 `cargo test -p ambition_app --features physics_debris --test app_it -- a_broken_wall_stays_broken`
-passed eight tests. It compares the exact health, pickup positions, lock,
+passed nine tests. One down attack rebounds and takes one of the orb's
+two health points. The shelf platform collapses and returns after its
+timer. The run compares the exact health, pickup positions, lock,
 and wallet results at Low with swept motion and High with rigid motion.
 A partial harvest stays when another participant holds the room live.
 After a new room instance loads, the deposit is full. The death test
@@ -243,12 +275,27 @@ clip. This host has no listening input. Destruction cues use one group
 per listening room. The existing mixer limits overlapping voices in
 that group and gives a heavy break priority.
 
-## Open checks
+## Wider checks
 
-The initial workspace feature-union job stopped at old pack selection
-callers. The Smash capture host and controller fixture, the Mary-O
-capture host, and the Sanic keyboard fixture now pass the pack
-generation to those calls.
+The repository feature union compiled all workspace test targets with
+`--no-run`. The focused execution used those binaries for 17 app cases,
+14 debris cases, and six Smash controller-seat cases. The app cases
+include forced rollback, Lua factories, purchase and collection, room
+return, pogo, and the Workshop raid. The complete union execution
+stopped during the earlier app integration run. The default-feature job
+passed 295 app tests and 42 app-tools tests. The separate no-Avian
+integration run passed 30 cases.
+
+The workspace feature-union attempts found old pack selection callers.
+The Smash capture host and controller fixture, the Mary-O capture host,
+and the Sanic keyboard fixture now pass the pack generation to those
+calls. The Mary-O demo lane passed 148 integration tests and skipped
+four. The Smash demo lane passed 18 unit tests and 70 integration
+tests, including all six controller-seat tests. It skipped six.
+The actor sound-route test and the mixer voice-limit test passed.
+The Sanic input test passed with the selected pack. Its demo lane passed
+59 integration tests and failed seven visible presentation cases. The
+isolated player-sprite case reproduced the missing renderable Sanic.
 
 The isolated compile report test fails when it reads a missing synthesis
 row. The LDtk tool run from the repository root passed 295 tests. It
@@ -260,3 +307,10 @@ and cue files.
 
 The session-authority check reports a separate optional portal phase in
 `CrossingAdmission`. That optional read is present on upstream main.
+
+The repo tooling lane executed 1,837 passing tests, 18 failures, and
+32 skips. Two failures covered the debris settings receipt and hidden
+test count. Both passed on the corrected tree. The other failures name
+the unlinked Workshop raid draft, four stale crate maps, the prior
+music renderer pin, the session-owner census, runtime-frame history,
+the sprite page-size limit, and the optional portal phase above.
