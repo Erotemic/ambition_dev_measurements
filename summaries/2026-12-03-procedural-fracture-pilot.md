@@ -58,6 +58,8 @@ enabled and inert instances share the crop, tint, anchor, and draw order.
 The enabled source hides after a break without the fracture subscriber.
 The depletion fixture releases the same six pieces after successive hits
 or one lethal hit. Room rewind restores the source and removes its pieces.
+The card test keeps two viewports and releases the plane when the output
+switches.
 
 ## Compositions
 
@@ -160,6 +162,12 @@ The measurements use a software renderer. GPU pass timing and native
 mobile and Steam Deck measurements remain open.
 
 ## Open checks
+
+The workspace feature-union job stopped at five compile errors in the
+Smash capture host. Its calls to `smash_roster`, `smash_roster_at_levels`,
+and `smash_stage` lack the selected pack argument. The call sites and
+signatures match the source before this task. The default Smash host
+test lane passed.
 
 The isolated compile report test fails when it reads a missing synthesis
 row. The Sandbox schema drift check reports older boss, lift, and NPC
