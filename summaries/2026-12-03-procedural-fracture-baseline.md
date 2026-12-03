@@ -26,6 +26,11 @@ in publication `07c749a7ebc7`. The RGBA8 column is width × height × 4.
 | Seam | Quarter | 123 × 58 | 9,115 | 28,536 | 835 |
 | Seam | Potato | 51 × 21 | 1,266 | 4,284 | 840 |
 
+The crate cuts cover 11,022 of 14,526 nontransparent source pixels. Two
+or more cuts cover 287 of these pixels. The seam cuts cover 18,903 of
+21,504 nontransparent pixels, with overlap at 105 pixels. Counted the
+union and overlap of the source cut masks before adding edge color.
+
 ## Runtime
 
 `cargo test -p ambition_breakables -p ambition_interaction --lib` passed
