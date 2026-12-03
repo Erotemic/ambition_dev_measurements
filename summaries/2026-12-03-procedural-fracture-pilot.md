@@ -68,6 +68,7 @@ native breakables, actor and session implementations, Avian, and PBR.
 The executable built with `ambition_app_tools --features capture` has
 the plane and card renderer, with no Avian dependency. The assembled
 facade keeps the existing native breakable owner.
+The browser and Android feature graphs also resolve without Avian.
 
 The visible game uses swept motion on the current room geometry. The
 optional Avian feature keeps the isolated physics harness. Authored
@@ -98,6 +99,11 @@ The forced-rollback combat test passed after the Avian feature was removed
 from the visible default. All four runtime rollback schema checks passed
 at version 564. The additional row saves the pickup launch. The frozen
 peer-checksum row set is the same as it was at version 563.
+The broad `rollback_` filter passed 84 tests and skipped eight. Its one
+failure found a new resource in the visible composition. The backend
+selection now uses the existing physics settings. The resource audit
+passed on the corrected visible app, together with the Cut Rope cue and
+persistent pickup tests.
 
 The eight changed worlds pass LDtk schema validation. The census found
 31 previous breakable platform and pogo placements with their banners.
@@ -110,6 +116,11 @@ secondary physics unit tests. The four isolated fracture renderer tests
 include a custom row, multiple views and atlas pages, per-piece fade, and
 retraction. The absence checker passed all 53 contracts. Its Python tests
 passed 191 cases with 14 skips.
+The workspace policy checks passed all 35 cases. The actor slash and all
+three Sanic scattered-ring tests passed. The Smash host passed 81 tests
+with six skips. The standalone headless tool
+stepped the lab, the secret room, Votive Mound, and Sample Stope for 200
+ticks each without a room failure.
 
 ## Desktop cost
 
@@ -147,3 +158,13 @@ burst. See `final-split-budget.log` in the capture folder.
 
 The measurements use a software renderer. GPU pass timing and native
 mobile and Steam Deck measurements remain open.
+
+## Open checks
+
+The isolated compile report test fails when it reads a missing synthesis
+row. The Sandbox schema drift check reports older boss, lift, and NPC
+fields. The field differences are the same as before this task. All eight
+changed worlds passed the world schema validator.
+
+The cue bank passed regeneration checks. The material audio capture is
+available for listening. A listening review remains open.
