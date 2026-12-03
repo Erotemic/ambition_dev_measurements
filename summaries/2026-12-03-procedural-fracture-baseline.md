@@ -82,3 +82,34 @@ The image counts include the full application. The sample has no separate
 GPU timing, Android timing, or per-burst memory measurement. The single
 runs do not establish a performance change. Capture images and raw logs
 are in `target/procedural-fracture-captures/` in the source checkout.
+
+
+## Intact publication
+
+Published the crate and seam from sprite commit `ca85f3ab` in selection
+`36382a194e77`. Each tier has one page and one idle frame. Each sampled
+idle rectangle has the same size and RGBA pixels as its legacy tier.
+The three changed quality conversions and the Full sources have
+accepted publication evidence.
+
+| Source | Tier | Page size in pixels | PNG bytes | RGBA8 bytes | RON bytes |
+|---|---|---:|---:|---:|---:|
+| Crate | Full | 125 × 125 | 2,738 | 62,500 | 699 |
+| Crate | Half | 64 × 64 | 6,170 | 16,384 | 456 |
+| Crate | Quarter | 33 × 33 | 2,178 | 4,356 | 458 |
+| Crate | Potato | 10 × 10 | 235 | 400 | 453 |
+| Seam | Full | 98 × 226 | 8,232 | 88,592 | 666 |
+| Seam | Half | 50 × 114 | 11,227 | 22,800 | 437 |
+| Seam | Quarter | 26 × 58 | 3,391 | 6,032 | 435 |
+| Seam | Potato | 10 × 21 | 561 | 840 | 455 |
+
+The paired Medium crate previews each started with 295 images. The baked
+burst drew four pieces and made seven static floor proxies. The authored
+cuts drew six meshes with one shared material and made no floor proxies.
+The Medium seam cuts drew six meshes with one shared material and no
+floor proxies, with 262 images before and during the burst.
+
+The Sandbox `breakable_wall_lab` strike showed the same wall texture
+on the pieces at tick 101 in the side-on card view, the oblique card
+view, and the combined 2D and card view. The comparisons used the same
+three input presses and a fixed camera near the wall.
