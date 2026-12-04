@@ -12,5 +12,9 @@ stops when the test has observed a charge, a tech, and a tumble.
 
 A separate transient systemd service contained a 128 MiB allocation with
 a 96 MiB memory limit. The service ended with `oom-kill`, and the Codex
-session continued. The remaining verification uses separate scopes with
-an 8 GiB memory limit.
+session continued.
+
+The revised test passed in 78 seconds. Its maximum resident set size was
+1,062,724 KiB. The app and Smash test build used 6.0 GiB at its peak. The
+build and test used separate transient services with an 8 GiB memory limit.
+The services recorded no OOM kills during these checks.
