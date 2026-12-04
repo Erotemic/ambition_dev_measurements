@@ -9,14 +9,14 @@ The final position and velocity agree across the rooms and builds.
 Both unoptimized core builds run in one process on one virtual CPU of the
 i7-7700HQ host. Read thread CPU time after a warm-up. Alternate the build
 and room order. The table reports medians of eight samples in microseconds
-per step while the app test build also runs.
+per step after the app build. The GGRS test ran on the same VM.
 
-| Room | Before | After | Median paired change |
-| --- | ---: | ---: | ---: |
-| Flat | 139.9 | 144.3 | −5.2 |
-| Distant grade | 159.6 | 164.8 | +2.1 |
+| Room | Before | After | Median paired change | Range of paired changes |
+| --- | ---: | ---: | ---: | ---: |
+| Flat | 100.1 | 103.9 | +2.9 | −9.0 to +11.3 |
+| Distant grade | 113.8 | 118.1 | +5.8 | −12.8 to +14.3 |
 
-The paired changes range from −44.4 to +25.3 on flat ground and from
-−42.3 to +37.6 with a distant grade. This control gives the cost range
-for the debug build under load. It cannot resolve small changes in
-shipping performance.
+During the app build, the same probe gave paired medians of −5.2 on flat
+ground and +2.1 with a distant grade. The ranges were −44.4 to +25.3 and
+−42.3 to +37.6. These runs give the cost range for the debug build under
+two loads. Shipping performance remains unmeasured.
