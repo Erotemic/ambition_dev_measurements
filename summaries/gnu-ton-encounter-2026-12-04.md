@@ -29,3 +29,19 @@ An additional test passed the GNU2 entrance and crossing in the Science room.
 The rollback tests checked fist ownership, hits, and the identity of a
 punch pair after a rewind. The tests set up phase and player positions for
 these checks. The standard-health playtest ended in phase 1.
+
+## Arena parity and portal recovery
+
+The Hall of Bosses and Science arenas have the same 64 one-way collision
+cells. The Hall uses the three trees and nine apple placements from Science.
+An apple and a player passed through the rain pair in each room.
+
+GNU2's entrance left its separately posed fists below the arena floor.
+The conductor now stows the fists with the host for the entrance. In both
+rooms, the test observed an armed fist in its punch aperture and a hit on
+the player from that fist. It then observed the scholar cross to GNU2.
+
+After knockback and after Eureka, the tests observed the scholar cross
+a portal and land on a shoulder. The earlier training hammer, shoulder
+pursuit, retry and portal rewind tests also passed in this run. The two GNU2
+tests took 95 seconds. The eight other encounter tests took 328 seconds.
