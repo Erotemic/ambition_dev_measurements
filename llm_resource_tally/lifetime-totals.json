@@ -16,16 +16,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2026-12-04T02:43:47.768945+00:00",
-  "ledger_rows": 17159,
-  "commits_accounted": 16054,
-  "turns": 533664,
+  "through": "2026-12-04T03:21:06.582504+00:00",
+  "ledger_rows": 17165,
+  "commits_accounted": 16060,
+  "turns": 533846,
   "tokens": {
-    "input": 201003465,
+    "input": 201517201,
     "cache_write": 1178699127,
-    "cache_read": 187733094912,
-    "output": 388383919,
-    "billable_input": 189112797504
+    "cache_read": 187790532480,
+    "output": 388454928,
+    "billable_input": 189170748808
   },
   "by_model": {
     "claude-opus-4-8": {
@@ -143,18 +143,18 @@
       "output": 31949392
     },
     "gpt-6.2-sol": {
-      "input": 84064107,
+      "input": 84577843,
       "cache_write": 0,
-      "cache_read": 9428958720,
-      "output": 16155770
+      "cache_read": 9486396288,
+      "output": 16226779
     }
   },
   "by_activity": {
     "unlabeled": {
-      "input": 178607048,
+      "input": 179120784,
       "cache_write": 1050864321,
-      "cache_read": 173153615211,
-      "output": 342578071
+      "cache_read": 173211052779,
+      "output": 342649080
     },
     "backfill": {
       "input": 21552517,
@@ -201,10 +201,10 @@
       "output": 337569927
     },
     "codex": {
-      "input": 191856007,
+      "input": 192369743,
       "cache_write": 0,
-      "cache_read": 19471512320,
-      "output": 50813992
+      "cache_read": 19528949888,
+      "output": 50885001
     }
   },
   "server_tool_calls": {
@@ -212,7 +212,7 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 24899408.9
+    "wall_clock_s": 24909914.8
   },
   "compaction_signals": {
     "events": 766,
