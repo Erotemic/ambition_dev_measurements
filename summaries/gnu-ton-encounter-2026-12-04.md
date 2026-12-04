@@ -14,3 +14,17 @@ kick. That test used the distance to the scholar on the giant's shoulders.
 The phase 1 table now lets the conductor choose the kick and its outlet
 from the target's position. The first demonstration teaches the hammer
 return route.
+
+## Encounter verification
+
+The assembled app ran 44 encounter tests with one test thread. The result
+was 42 passed and two skipped. The run took 919 seconds. Its maximum
+resident set size was 2,454,040 KiB. A separate earlier run passed the
+opt-in prelude test. The other skipped test prints a motion trace.
+
+The tests observed the same apple enter and leave its portal pair, then a
+player take the return path to a tree platform. They also observed GNU-ton
+cross between giants, and the player follow him through a shoulder pair.
+The rollback tests checked fist ownership, hits, and the identity of a
+punch pair after a rewind. The tests set up phase and player positions for
+these checks. The standard-health playtest ended in phase 1.
