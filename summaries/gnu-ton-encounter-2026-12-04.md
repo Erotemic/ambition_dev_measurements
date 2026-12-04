@@ -25,6 +25,7 @@ opt-in prelude test. The other skipped test prints a motion trace.
 The tests observed the same apple enter and leave its portal pair, then a
 player take the return path to a tree platform. They also observed GNU-ton
 cross between giants, and the player follow him through a shoulder pair.
+An additional test passed the GNU2 entrance and crossing in the Science room.
 The rollback tests checked fist ownership, hits, and the identity of a
 punch pair after a rewind. The tests set up phase and player positions for
 these checks. The standard-health playtest ended in phase 1.
