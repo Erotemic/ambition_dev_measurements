@@ -40,9 +40,13 @@ The capture used a temporary scene fixture and the game renderer in
 An ECS test uses a 90-degree viewport, a reflected pair with a 0.9 scale,
 and two target resolutions. The first nested backdrop used to take its
 origin from the parent capture crop. In the first resolution, its anchor
-was at (259.82, −5.15) instead of (368.8, 0) in render units.
+was at (259.82, −5.15) in render units. The mapped viewport anchor was
+at (368.8, 0).
 
 The root and both nested views now carry the full observer viewport.
 The test checks the mapped backdrop anchor and world extent at each
 nested depth. It also checks one child texel per parent texel on both
 axes. The portal and renderer suites passed 734 tests.
+
+The assembled app passed the ARM64 Android check for the `android_dev`
+feature set at API level 31. Rendering on a device remains open.
