@@ -33,3 +33,21 @@ A control skipped the 3D draw at tick 71. The plane image filled the
 window on that tick, and the box returned at tick 72. The plane-only
 captures at tick 73 matched across all RGB pixels before and after
 the change.
+
+## Exit-plane clipping
+
+Ambition `e5f910384f`. Same Portal Lab scene, Medium, llvmpipe, tick 73.
+The box from the first test stayed in the scene. Two fixed meshes were
+placed at the exit at X = 552. A magenta box spanned X = 546 to 550 at
+depth -23. A yellow box spanned X = 546 to 558 at depth -22.
+
+| Capture | Magenta pixels in the window | Yellow pixels in the window | Clipped draws |
+| --- | ---: | ---: | ---: |
+| Control with the clip disabled | 242 | 894 | 0 |
+| Exit-plane clip | 0 | 741 | 4 |
+| Exit-plane clip, split-screen | 0 | 737 | 4 |
+
+The direct view shows both fixed meshes in the control and with clipping
+enabled. In the capture, the magenta mesh is outside the exit half-plane.
+The yellow mesh keeps its visible part. The direct-view comparison used
+the same pixels around the exit in both frames.
