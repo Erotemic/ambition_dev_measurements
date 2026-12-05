@@ -1,8 +1,8 @@
 # Ignition rendering and authoring witness
 
 The final source includes `792da3683c` and the standalone guest fix
-`0074893b84`. The Linux desktop captures used Medium at 864 × 480 unless stated
-otherwise. The renderer used the llvmpipe software adapter. The game reads
+`0074893b84`. The Linux desktop captures used Medium at 864 × 480 by
+default. The renderer used the llvmpipe software adapter. The game reads
 the same body pose for its ordinary view, portal capture and side-on view.
 
 - The Mockingbird shows warm and cold fire at the two cuts set by its
@@ -128,29 +128,28 @@ steps. The capped Hall used eight rig targets and added 10.13 MiB.
 Its Update cost rose by 7.02 ms and its transparent pass by 0.61 ms
 over the dry Hall. Whole-frame variation covered the median difference.
 
-The same live boss at full health used a 439 × 250 effect quad at Medium
-room units with 18 alpha steps. Low used a 195 × 123 part quad with nine
-steps and
-no rig target demand from ignition. The constrained Potato run used
-five steps. Dry shots had zero fire draws. The repeat test retired every
-crate overlay before the next request began.
+At full boss health, Medium used 18 alpha steps and a 439 × 250 quad.
+Low used nine steps and a 195 × 123 part quad. Quad sizes are in room
+units. The Low draw issued no rig target demand. The constrained Potato
+run used five steps. Dry shots had zero fire draws. The repeat test
+retired every crate overlay before the next request began.
 
 ## Browser and Android
 
 The linked WebStatic debug module exceeded wasm-bindgen's raw function
 limit. Binaryen removed debug data, duplicate functions, and dead code
 with `--strip-debug --duplicate-function-elimination --dce`.
-Then wasm-bindgen 0.2.127 packaged the module. Chromium rendered the cold-fire
-fixture at 1280 × 720 with the Low preset, WebGL 2.0 and SwiftShader.
+Then wasm-bindgen 0.2.127 packaged the module. Chromium rendered the
+cold-fire fixture at 1280 × 720 with the Low preset, WebGL 2.0 and SwiftShader.
 The fixture changed the authored look in the Wasm data section and kept
 the program code. It used the staged assets and had missing decoration
 requests outside the fire witness.
 
 The final arm64 debug APK passed its ZIP asset check with 41,308 entries
-under `assets/`. The library in the ZIP matched the final staged library
-(SHA-256 `3cbf348cffd31fbc2d274f5f13557829a98e369f5fe59d1fbf244f1b8d6619da`). The Android device list was empty. Physical-device runtime and cost
-remain unverified. The constrained software runs measure lower presets
-on this host.
+under `assets/`. The library in the ZIP matched the final staged library.
+Its SHA-256 is `3cbf348cffd31fbc2d274f5f13557829a98e369f5fe59d1fbf244f1b8d6619da`.
+The Android device list was empty. Physical-device runtime and cost remain
+unverified. The constrained software runs measure lower presets on this host.
 
 The linked extensions used ordinary host symbols. The standalone WASM
 guest built with `wasm_guest`, exported its ABI and returned its
