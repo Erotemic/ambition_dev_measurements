@@ -16,16 +16,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2026-12-07T01:04:49.841094+00:00",
-  "ledger_rows": 17476,
-  "commits_accounted": 16360,
-  "turns": 546364,
+  "through": "2026-12-07T02:47:47.076103+00:00",
+  "ledger_rows": 17482,
+  "commits_accounted": 16365,
+  "turns": 546406,
   "tokens": {
-    "input": 220510657,
-    "cache_write": 1183153774,
-    "cache_read": 191111139384,
-    "output": 393782647,
-    "billable_input": 192514803815
+    "input": 220510741,
+    "cache_write": 1184022292,
+    "cache_read": 191135814796,
+    "output": 393809832,
+    "billable_input": 192540347829
   },
   "by_model": {
     "claude-opus-4-8": {
@@ -113,10 +113,10 @@
       "output": 3918
     },
     "claude-opus-5-5": {
-      "input": 292796,
-      "cache_write": 406959876,
-      "cache_read": 44427205815,
-      "output": 104670136
+      "input": 292880,
+      "cache_write": 407828394,
+      "cache_read": 44451881227,
+      "output": 104697321
     },
     "claude-sonnet-5-5": {
       "input": 3802,
@@ -157,10 +157,10 @@
   },
   "by_activity": {
     "unlabeled": {
-      "input": 198114240,
-      "cache_write": 1055318968,
-      "cache_read": 176531659683,
-      "output": 347976799
+      "input": 198114324,
+      "cache_write": 1056187486,
+      "cache_read": 176556335095,
+      "output": 348003984
     },
     "backfill": {
       "input": 21552517,
@@ -201,10 +201,10 @@
   },
   "by_agent": {
     "claude-code": {
-      "input": 9151808,
-      "cache_write": 1183153774,
-      "cache_read": 169072451384,
-      "output": 338899522
+      "input": 9151892,
+      "cache_write": 1184022292,
+      "cache_read": 169097126796,
+      "output": 338926707
     },
     "codex": {
       "input": 211358849,
@@ -218,11 +218,11 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 25256843.2
+    "wall_clock_s": 25258199.5
   },
   "compaction_signals": {
-    "events": 770,
-    "peak_context_tokens": 494875170,
+    "events": 771,
+    "peak_context_tokens": 495658832,
     "summary_chars": 14038900
   },
   "modeled_post_hoc": "inference_seconds, energy_kwh, carbon_gco2e, usd — derived from the measurements above by `estimate`; not stored here."
