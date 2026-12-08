@@ -16,16 +16,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2026-12-08T18:49:57.010321+00:00",
-  "ledger_rows": 17566,
-  "commits_accounted": 16445,
-  "turns": 549745,
+  "through": "2026-12-08T19:17:50.927226+00:00",
+  "ledger_rows": 17587,
+  "commits_accounted": 16464,
+  "turns": 550389,
   "tokens": {
-    "input": 224002144,
-    "cache_write": 1187819997,
-    "cache_read": 191980574391,
-    "output": 395720763,
-    "billable_input": 193392396532
+    "input": 224003442,
+    "cache_write": 1189224792,
+    "cache_read": 192144189554,
+    "output": 396211626,
+    "billable_input": 193557417788
   },
   "by_model": {
     "claude-opus-4-8": {
@@ -113,10 +113,10 @@
       "output": 3918
     },
     "claude-opus-5-5": {
-      "input": 296272,
-      "cache_write": 411626099,
-      "cache_read": 44859269686,
-      "output": 105909693
+      "input": 297518,
+      "cache_write": 412873204,
+      "cache_read": 45021355739,
+      "output": 106368907
     },
     "claude-sonnet-5-5": {
       "input": 3802,
@@ -153,14 +153,20 @@
       "cache_write": 0,
       "cache_read": 6858240,
       "output": 18441
+    },
+    "claude-haiku-5-5": {
+      "input": 52,
+      "cache_write": 157690,
+      "cache_read": 1529110,
+      "output": 31649
     }
   },
   "by_activity": {
     "unlabeled": {
-      "input": 201605727,
-      "cache_write": 1059985191,
-      "cache_read": 177401094690,
-      "output": 349914915
+      "input": 201607025,
+      "cache_write": 1061389986,
+      "cache_read": 177564709853,
+      "output": 350405778
     },
     "backfill": {
       "input": 21552517,
@@ -201,10 +207,10 @@
   },
   "by_agent": {
     "claude-code": {
-      "input": 9155284,
-      "cache_write": 1187819997,
-      "cache_read": 169504515255,
-      "output": 340139079
+      "input": 9156582,
+      "cache_write": 1189224792,
+      "cache_read": 169668130418,
+      "output": 340629942
     },
     "codex": {
       "input": 214846860,
@@ -218,12 +224,12 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 25341737.6
+    "wall_clock_s": 25351949.1
   },
   "compaction_signals": {
-    "events": 772,
-    "peak_context_tokens": 496204715,
-    "summary_chars": 14050610
+    "events": 774,
+    "peak_context_tokens": 497217528,
+    "summary_chars": 14087061
   },
   "modeled_post_hoc": "inference_seconds, energy_kwh, carbon_gco2e, usd — derived from the measurements above by `estimate`; not stored here."
 }
