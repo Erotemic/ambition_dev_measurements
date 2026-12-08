@@ -88,6 +88,17 @@ This rung does not use rollout. The result combines the shared
 movement and attack selection changes with any other source changes
 since the prior sample.
 
+## Fia and Alice
+
+Run `AMBITION_MATCH_REPORT_TRACE_MOVES=1 smash_cpu_report match-report 24
+npc_fia --opponent npc_alice --runs 3` at rung 5 with seed indices 0–2.
+Fia used Kickstart twice with the prior endpoint scoring sample and
+zero times here. Her contacts increased from 30 to 33. Misses excluding
+Kickstart increased from 30 to 45. All six of Fia's smashes missed. Her
+forward aerial made contact on five of nine attempts. No bout had a KO.
+The sample includes blocks as contacts. It shows more attack attempts
+and does not show better sustained exchanges.
+
 ## GNU-ton
 
 The old and new attack admission rules produced identical reports for
