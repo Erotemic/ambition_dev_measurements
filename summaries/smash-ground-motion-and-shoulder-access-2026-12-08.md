@@ -42,6 +42,14 @@ before the grab. The move opens its portal at 0.07 s. The planted check
 uses the led observation, which can still describe a grounded pose
 from before that move. A larger grab would not address this result.
 
+The three bouts on `47c78a9f84` included the neutral hop change. Fia
+recorded 29 contacts and 49 misses. Alice had 27 contacts and 34 misses.
+The total damage was 288, with one KO. Press Brake did not start. In
+run 0, Fia grabbed Alice from 57 px at tick 1209 and threw her up at
+tick 1238. The contact and follow-up worked in that exchange. The
+sample as a whole still had more misses and less damage than the
+previous reference set.
+
 The 16 s rung-9 drill with Fia throwing down smash once Alice was within
 140 px recorded 14 swings and one punish. Alice made running decisions
 for a special and a dash attack. One Time Pad hit for 13 during a later
@@ -192,6 +200,15 @@ while running. She also landed a Shell Kick that she started out of
 the initial dash, before the running flag was set. Alice landed One
 Time Pad for 13 damage after starting it while running toward Bob.
 A running-smash hit after the initial dash is still open.
+
+On `47c78a9f84`, Mary-O punished three of Scout's nine whiffs and
+Alice punished five of Mary-O's 14 whiffs. Alice started One Time Pad
+from a run at ticks 24 and 164. The hits dealt 13 and 12 damage at
+0.05 and 0.10 s after the end of Mary-O's active window. Neither drill
+recorded a running smash. In a shorter ranked repeat, Mary-O saw Scout
+in recovery during eight grounded run decisions. No attack was selected
+on those decisions. Check decision timing and the predicted openings
+before adjusting smash scores.
 
 ```sh
 AMBITION_QUALITY_PROFILE=medium AMBITION_FIGHTER_TRACE_GAIT=1 target/debug/fighter_motion tsv npc_alice mary_o_tall npc_fia
