@@ -2,3 +2,4 @@
 # feed so a row can be opened, but never committed. The readable half lives in
 # summaries/ and IS tracked.
 profiles/
+.llm_resource_tally/
