@@ -1,5 +1,28 @@
 # Smash playtest follow-up
 
+## Smash charge regression
+
+The source audit at `d14746485701` found 15 ordinary smashes with no
+charge policy. They were the three smashes of Alice, Mary-O, Bob, the
+PCA, and Sanic. Scout's three smashes already had an explicit policy.
+The resolved host audit checked 102 bindings. It includes borrowed
+movesets, the Mary-O and Sanic forms, both Oiler forms, and the Goblin
+skins that use the base fighter's kit.
+
+In the hosted input test, tap Alice's forward smash. Then hold it for
+48 updates after move start and release. Start both right-stick runs
+with Alice facing left and deflect the stick to the right in Smash
+Attack mode. The windup clock stays fixed while the charge fraction
+increases. No strike volume appears during the hold. The release keeps
+the earned charge, and the right-stick strike faces right in both games.
+
+| Mode and input | Tap damage | Held damage | Tap base launch, px/s | Held base launch, px/s |
+| --- | ---: | ---: | ---: | ---: |
+| Smash, flick and Attack | 13 | 17 | 124.0 | 158.3 |
+| Smash, dedicated strong button | 13 | 17 | 124.0 | 158.3 |
+| Smash, right stick | 13 | 17 | 124.0 | 158.3 |
+| Ambition, right stick | 13 | 17 | 124.0 | 160.3 |
+
 ## Ground and air motion
 
 Run `fighter_motion npc_alice mary_o_tall tsv` on the hosted Smash stage.
