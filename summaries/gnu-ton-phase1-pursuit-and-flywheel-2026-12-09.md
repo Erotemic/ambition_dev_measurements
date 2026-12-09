@@ -88,10 +88,11 @@ Fia's seat: 124 / 120 before, 114 / 117 with the frame-3 Flywheel.
 
 ## Checks
 
-GNU-ton app tests: 43 passed. The two apple-rain tests fail as before:
-each apple is removed between its branch and its source mouth (last seen
-at y = 192, the mouth at y = 220), so no apple crosses a pair. The
-general projectile transit tests pass; the cause is not found. Brain
+GNU-ton app tests: 45 passed after a merge. The slam test and the two
+apple-rain tests had failed since the Phase 2 opening stomp (`e419683299`)
+moved the player before their premise; `d6b7703bad` (another session)
+steps them past that stomp. They were obsolete test premises, not
+encounter defects. Brain
 unit tests (930 and 581) and combat port tests (37) passed. The renderer
 test `test_a_generated_character_binds_to_the_humanoid_rig_and_poses`
 fails with and without the Fia change.
