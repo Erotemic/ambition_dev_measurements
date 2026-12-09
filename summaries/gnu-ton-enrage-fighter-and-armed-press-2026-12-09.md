@@ -42,10 +42,21 @@ so each A/B below uses eight runs.
 
 ## Aggressor policy
 
-A general dash and an air jump toward any target above both kept Scout
-from boarding again in Phase 1 (seed 0: 5 damage in 65 s). The kept
-policy air-jumps only toward a target at most 230 px above and 160 px
-to the side, and only after its first apex.
+A general dash and an air jump toward a target above both kept Scout
+from boarding again in Phase 1. Neither is kept. Each seed now shifts
+the aggressor's press timing. Final build, 90 s: seed 0 boards at
+16.0 s, fighter control covers 7.1 s of Phase 2 and the whole enrage
+(12.9 s), the boss falls at 39.6 s and Scout takes 11 hits. Seeds 1 and
+2 stay in Phase 1: the aggressor boards through the punch pair only
+with some timings.
+
+With every Phase 1 recovery pair open 4.5 s, the aggressor followed the
+scholar up and all three seeds finished (42–56 s; 11–16 hits on Scout;
+fighter control 13–28 s of Phase 2 and 9–18 s of the enrage). That broke
+the giant's buck: the scholar's scripted launch went through his own
+open pair. Closing the pair on a blow kept the buck and removed the
+route, so the final build keeps the long pair for the fighter's own
+return only.
 
 ## Armed-press motion (eight runs each)
 
@@ -80,4 +91,6 @@ Scout–Goblin sample: 12 hits and 3 whiffs (5 and 3 before).
 ## Checks
 
 Option tests (123), fighter decision tests (150), content schema tests
-(9) and GNU-ton content tests (18) passed.
+(9), GNU-ton content tests (18) and Smash app tests (80, 6 ignored)
+passed. GNU-ton app tests: 41 passed; the slam test and the two
+apple-rain return tests fail with and without these changes.
