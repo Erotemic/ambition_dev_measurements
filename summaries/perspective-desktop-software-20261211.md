@@ -23,7 +23,21 @@ offscreen targets in Flame Lab.
 In Fractal Woods, Ctrl+F5 cycled through angled, inset, 2D, orthographic,
 and back to side-on perspective. The inset used two active world views.
 Other modes used one. The final perspective census had the same number of
-cameras and offscreen views as the initial perspective census. Offscreen
-captures exercised split views and the active scaled and rotated portals.
-The captures did not measure their native frame cost. Desktop GPU,
-Steam Deck and Android performance measurements remain open.
+cameras and offscreen views as the initial perspective census.
+
+## Offscreen workloads
+
+Each capture used the same software adapter, Medium, 960 × 540,
+`--camera-zoom duel`, `--measure-from 56`, and `--at-tick 102`. The
+numbers are wall time per frame for 46 samples before image readback.
+The paired views of Fractal Woods used 480 × 540 viewports. Portal Scale
+Lab had one active portal window. The card modes also kept its plane
+capture camera.
+
+| Workload | 2D p50 / p95 (ms) | Orthographic p50 / p95 (ms) | Perspective p50 / p95 (ms) |
+| --- | ---: | ---: | ---: |
+| Portal Scale Lab | 29.9 / 37.1 | 51.9 / 56.8 | 52.0 / 59.5 |
+| Fractal Woods, two views | 38.2 / 52.0 | 68.3 / 81.3 | 70.4 / 83.7 |
+
+These runs measure the capture tool. Desktop GPU, Steam Deck and Android
+performance measurements remain open.
