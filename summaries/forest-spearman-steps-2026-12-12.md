@@ -38,6 +38,9 @@ The Medium before and after takes use the unopposed upper-step
 inputs, start at tick 309, and use 36 frames at a stride of two.
 The local sync test rewinds five frames and captures ticks 344
 through 352. The characters and combat unit suites passed.
+The workspace policy suite reports the existing module-size
+violation in `capture_scene.rs`. That file has 5,084 lines at
+the baseline and after this change.
 
 ## Reproduce the upper-step counter
 
