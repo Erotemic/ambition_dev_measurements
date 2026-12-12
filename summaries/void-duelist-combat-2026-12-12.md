@@ -4,9 +4,10 @@ The campaign rooms are `magical_void_coliseum` and
 `magical_void_wastes`. The native simulation used Hard difficulty at
 60 Hz. Scout started on the floor on tick 1. After this start, only
 player input moved Scout. The visual takes used Medium and the plane
-renderer. The capture and probe executables use engine `c25a48bb98`.
-The app compile used Ambition `0feb85e6fd` with the content changes.
-The published sprite sources are from renderer `f1b137a3`.
+renderer. The first art pass used engine `c25a48bb98`. The app compile
+used Ambition `0feb85e6fd` with the content changes. The published
+sprite sources are from renderer `f1b137a3`. The catch, counter, and
+revised Wastes replays use the changes in `13ddbdde82`.
 
 The old lunge and collar grab both drew `attack_side`. The sword
 now draws back and keeps a level point through its active frames.
@@ -72,6 +73,8 @@ In the Medium catch recording, Scout draws the grabbed pose at tick
 105 and the airborne hit pose after the throw at tick 153.
 In the Medium counter recording, Scout is airborne through the grab.
 The brawler shows the hit reaction at tick 126.
+In a separate Hard take, Scout pressed jump and attack every other
+tick from tick 106. The hold ended at tick 140 before the down throw.
 Both attempts took the same 6 HP from the opening haymaker. In the
 Wastes, the shorter grab reach changed the opening choice to a
 haymaker. The backstep and first return strike still worked at full
@@ -79,6 +82,8 @@ health. A later haymaker took 6 HP. A heavy return strike at tick
 236 defeated the brawler with 54 of 60 HP. In another take Scout
 jumped the second haymaker and defeated the brawler at tick 327.
 Scout lost 2 HP to the Void Star during the pursuit.
+The Medium Wastes replay shows the first route. The brawler dies at
+the sample on tick 236.
 
 The first Coliseum take shows the collar grab facing east. A separate
 controlled take in the Sandbox used each Void fighter's forward special. The
