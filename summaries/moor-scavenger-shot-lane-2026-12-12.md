@@ -10,6 +10,10 @@ the native Moor placement and gun-sword.
   sword traveled right and up at (434.4, -247.5) px/s on tick 122.
   The revised second Scavenger held its right-facing warning and fired
   at (500, 0) px/s on tick 122. Scout hit at 140 and 226 with 60 HP.
+- The aim probe built at `9232c58bcc` restored target-point aim for
+  the baseline take. The simulation view reported rightward aim at
+  release. The emitter aimed up from the hand toward a point 7.6 px
+  to its right and 4.3 px above it. The level shot had no target point.
 - On Hard, the second Scavenger hit stationary Scout for 4 HP at tick
   125 from the west and at 142 from the east. The east-Moor Scavenger
   fired left at tick 91 after Scout crossed its barrel. Scout struck
