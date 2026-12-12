@@ -24,6 +24,19 @@ headless damage takes used Hard difficulty.
   drop played `land_hard` at tick 68, and the short drop played `land`
   at tick 112.
 
-The counter can be reproduced from the Giant Spider section of
-`docs/planning/game/enemy-patterns.md`. Check the turn of the body
-when the drop starts near a wall.
+## Wall clearance and landing
+
+The review at `fc674d93ee` used the same room and difficulty. The
+spider started its warning 8.5 px farther from the wall. The
+warning started at tick 236. The spider released at tick 269,
+hit stationary Scout for 4 HP at tick 289, and landed at tick 296.
+In the Woods the ground fang lunge still dealt 2 HP from each side.
+
+The Medium before and after takes both started the warning at
+x = 896.4 px. In the last airborne sample, the old spider was 73
+degrees from upright. The revised spider was upright. In the counter
+take Scout stepped left at tick 253, returned at 297, and hit at 309
+with 60 HP.
+
+The Giant Spider section of `docs/planning/game/enemy-patterns.md`
+has the inputs for the counter take.
