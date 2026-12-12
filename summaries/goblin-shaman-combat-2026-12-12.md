@@ -7,7 +7,7 @@ The Sandbox room is `npc_review_goblin_shaman` in map revision
 `0990a38f93`. The runtime capture binary is from `c25a48bb98`
 and loads the revised data and sprite bundles from disk. The
 traces use Scout at 60 Hz on Hard. The captures use Medium visual
-quality. The sprite sources are from `b8089275`. The Hall placement
+quality. The sprite sources are from `ccbee56d`. The Hall placement
 still uses its stand-still brain override.
 
 ## Results
@@ -28,7 +28,7 @@ attack. It stayed bright in recovery. The revised trace and pulse
 share the attack's center and draw across its 35 px diameter.
 The frame capture shows the warning before tick 75. The pulse
 appears on tick 75, and the strike stays active through tick 84.
-By tick 86 both the strike and the effect have ended.
+By tick 86 the strike has closed and the ring is gone.
 
 The app check passed. The renderer checks passed for the Goblin
 parts and effects, and the two changed quality products passed
