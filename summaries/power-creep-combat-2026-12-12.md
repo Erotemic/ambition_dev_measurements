@@ -20,8 +20,7 @@ Power Creep rendered a generic windup and drew frame 4 of the
 12-frame attack on the first damage tick. After publication, the
 same hit at tick 92 used frame 9 of the 24-frame attack. The snap
 used its own row during anticipation. The claws, jaws and arcs
-supply the attack visuals. The native regions no longer ask for
-extra red sweeps.
+supply the attack visuals.
 
 With Scout 452 px away, V judged its running reach and started a
 standing slam at tick 66. That move missed with both pulses. The
@@ -35,7 +34,8 @@ from either side. IV's Thunderclap took 14 HP at tick 98 in
 both directions.
 
 V's mouth core marks the start of the breath. The bolt spawns
-from the first release pose. At one west start, a step away
+from the first release pose. Its cyan sprite uses the width of
+the projectile's hit region. At one west start, a step away
 avoided the pounce and drew a breath. The bolt left on tick 234.
 A stationary Scout took 8 HP at tick 252. In a second take Scout
 ran into the space under the committed path and hit at tick 297
@@ -61,6 +61,9 @@ In the captures, I, II and III reached the death row at the
 samples on ticks 128, 215 and 364. The discharge take shows the
 crest rise before the floor arc, Scout above the arc at tick 154,
 and V taking the return strike at the sample on tick 220.
+The pounce capture shows the front paws and arc reach Scout on
+the descent. In the breath counter, the bolt appears at the mouth
+on the first release frame and the counter hits by tick 298.
 
 ## Publish the reviewed art
 
@@ -79,7 +82,7 @@ done
 AMBITION_QUALITY_PROFILE=medium target/debug/capture_scene \
   npc_review_power_creep_5 player target/storm-breath-counter.png 864x486 \
   --renderer plane --art-snapshot --player-at 500.5,472@1 \
-  --at-tick 180 --frames 43 --stride 3 \
+  --at-tick 187 --frames 39 --stride 3 \
   --player-holds left@107 --player-holds none@134 \
   --player-holds right@215 --player-holds none@273 \
   --player-holds aim_right+attack@280 --player-holds none@281
