@@ -29,7 +29,10 @@ sword attack dealt 6 HP at tick 234.
 
 The west capture shows the blade level at tick 94, contact before
 tick 96, and the end of the active region before tick 110. The hit
-effect is at the point of contact on Scout.
+effect is at the point of contact on Scout. The render replay needed
+an earlier jump than the headless replay. Scout landed the aerial
+counter at tick 99. The last heavy strike defeated the swordsman by
+the sample at tick 264.
 
 ```bash
 AMBITION_REVIEW_PLACE_AT=1 AMBITION_REVIEW_END_AT=325 \
@@ -39,10 +42,13 @@ AMBITION_REVIEW_PLACE_AT=1 AMBITION_REVIEW_END_AT=325 \
 AMBITION_QUALITY_PROFILE=medium target/debug/capture_scene \
   magical_void_coliseum player target/void-lunge-counter.png 864x486 \
   --renderer plane --art-snapshot --player-at 626,1192@1 \
-  --at-tick 69 --frames 27 --stride 2 \
-  --player-holds jump@75 --player-holds jump+right@78 \
+  --at-tick 69 --frames 77 --stride 3 \
+  --player-holds jump@72 --player-holds jump+right@78 \
   --player-holds right@87 --player-holds none@90 \
-  --player-holds aim_up+attack@95 --player-holds none@96
+  --player-holds aim_up+attack@95 --player-holds none@96 \
+  --player-holds aim_left+attack@149 --player-holds none@150 \
+  --player-holds left@200 --player-holds none@242 \
+  --player-holds aim_left+attack@244 --player-holds none@245
 ```
 
 ## Brawler
@@ -53,6 +59,10 @@ The strike hits at tick 75. A light strike at tick 142 and a second
 heavy strike at tick 205 finish the fight with 60 of 60 HP.
 The stationary tests showed contact from the other brawler attacks.
 The collar grab did not hold Scout in these tests.
+
+The Coliseum shows the collar grab facing east. A separate controlled
+take in the Sandbox used each Void fighter's forward special. The
+swordsman and brawler both used the new pose when facing east.
 
 ```bash
 AMBITION_REVIEW_PLACE_AT=1 AMBITION_REVIEW_END_AT=325 \
