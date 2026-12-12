@@ -40,3 +40,20 @@ with 60 HP.
 
 The Giant Spider section of `docs/planning/game/enemy-patterns.md`
 has the inputs for the counter take.
+
+## Salt Run
+
+The playtests used `4958e96b63` and Salt Run source `8e80c79`. The room
+spawns the spider at `(2753, 230.5)`, attached to the roof. From either
+side, the warning started at tick 68, the release was at 101, and the
+drop dealt 4 HP at 127 on Hard. The ground lunge then dealt 2 HP.
+
+From `(2473, 376)` Scout held right at ticks 50–149 and crossed the
+drop lane at full health. In the counter take Scout stepped clear at
+87, returned at 134, and hit at 148. Scout moved left at 155 and kept
+60 HP through tick 245. Earlier counter takes that waited beside the
+spider took 2 HP when it lunged from the floor.
+
+The unaided Medium take showed a dim roof. The Medium replay with the
+hatch lantern showed the front legs during the warning, the turn on the
+way down, and the recovery hit.
