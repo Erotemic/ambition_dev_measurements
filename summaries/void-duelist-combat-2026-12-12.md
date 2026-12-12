@@ -53,15 +53,35 @@ AMBITION_QUALITY_PROFILE=medium target/debug/capture_scene \
 
 ## Brawler
 
-The Wastes capture shows the collar row on sampled ticks 46–70.
+The first Wastes capture shows the collar row on sampled ticks 46–70.
 Scout steps back at tick 49 and starts a heavy strike at tick 58.
 The strike hits at tick 75. A light strike at tick 142 and a second
 heavy strike at tick 205 finish the fight with 60 of 60 HP.
-The stationary tests showed contact from the other brawler attacks.
-The collar grab did not hold Scout in these tests.
+In the first stationary take, the brawler requested a catch at ticks
+54–57. Scout was within the grab region. Capture eligibility required
+the NPC surface component, which Scout does not have. The frame
+resolver now reads the shared pose hold for both body paths. The grab
+region ends 38 pixels ahead of the brawler. Its reaching hand extends
+30 pixels from the body center, before the edge of the hand.
 
-The Coliseum shows the collar grab facing east. A separate controlled
-take in the Sandbox used each Void fighter's forward special. The
+On Hard in the Coliseum, the brawler caught standing Scout at tick
+104, pummelled him, and released him with a down throw at tick 150.
+The pummel and throw each took 1 HP. Scout jumped the same collar
+grab in a second take and hit the brawler from above at tick 123.
+In the Medium catch recording, Scout draws the grabbed pose at tick
+105 and the airborne hit pose after the throw at tick 153.
+In the Medium counter recording, Scout is airborne through the grab.
+The brawler shows the hit reaction at tick 126.
+Both attempts took the same 6 HP from the opening haymaker. In the
+Wastes, the shorter grab reach changed the opening choice to a
+haymaker. The backstep and first return strike still worked at full
+health. A later haymaker took 6 HP. A heavy return strike at tick
+236 defeated the brawler with 54 of 60 HP. In another take Scout
+jumped the second haymaker and defeated the brawler at tick 327.
+Scout lost 2 HP to the Void Star during the pursuit.
+
+The first Coliseum take shows the collar grab facing east. A separate
+controlled take in the Sandbox used each Void fighter's forward special. The
 swordsman and brawler both used the new pose when facing east.
 
 ```bash
@@ -75,6 +95,26 @@ AMBITION_QUALITY_PROFILE=medium target/debug/capture_scene \
   --at-tick 40 --frames 25 --stride 2 \
   --player-holds left@49 --player-holds none@56 \
   --player-holds aim_right+attack@58 --player-holds none@59
+```
+
+The Coliseum catch and aerial counter start at `(1314,1192)` on tick
+1. Stand still for the catch. For the counter, press jump and right
+at tick 99, release jump at tick 111 and right at tick 114, then
+request the overhead blade at tick 120.
+
+```bash
+cargo test -p ambition_app --test app_it -- a_void_brawler_can_catch_scout
+AMBITION_QUALITY_PROFILE=medium target/debug/capture_scene \
+  magical_void_coliseum player target/void-collar-catch.png 864x486 \
+  --renderer plane --art-snapshot --player-at 1314,1192@1 \
+  --at-tick 81 --frames 47 --stride 2
+AMBITION_QUALITY_PROFILE=medium target/debug/capture_scene \
+  magical_void_coliseum player target/void-collar-aerial.png 864x486 \
+  --renderer plane --art-snapshot --player-at 1314,1192@1 \
+  --at-tick 90 --frames 27 --stride 2 \
+  --player-holds right+jump@99 --player-holds right@111 \
+  --player-holds none@114 --player-holds aim_up+attack@120 \
+  --player-holds none@121
 ```
 
 ## AI Slop
