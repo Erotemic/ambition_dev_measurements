@@ -20,6 +20,25 @@ upper position starts by tick 355.
 The Medium plane capture shows the second jump, the planted jab,
 and Scout's return strike.
 
+## Retreat at the lip
+
+Engine revision `f847abeae6` routes voluntary backsteps through the
+floor constraint. In the unopposed take, the Spearman stops at
+`x = 752.53` from ticks 345 through 350 with his center on the upper
+step at `y = 232`. He follows the same initial route and lands the
+jab at tick 305. His next thrust reaches Scout at tick 385 on the
+upper step. The old take had fallen to the lower step by tick 370.
+
+The heavy counter still lands at tick 342 and sends him off the
+ledge. Scout keeps 60 HP. The lower-step hits stay at ticks 240
+and 346. The flat-floor take has the same sampled positions, move
+states and damage events through tick 385.
+
+The Medium before and after takes use the unopposed upper-step
+inputs, start at tick 309, and use 36 frames at a stride of two.
+The local sync test rewinds five frames and captures ticks 344
+through 352. The characters and combat unit suites passed.
+
 ## Reproduce the upper-step counter
 
 With the same placement, omit the controls from tick 295 onward to
