@@ -28,11 +28,37 @@ Commit `22f76a9e3c` keeps the established firing direction for
 moves with no aim request.
 
 The merged app check and 194 move tests passed. The 17 projectile
-dispatch tests and 59 Goblin renderer tests passed. The targeted
-quality variants check reported zero defects.
+dispatch tests, 59 Goblin renderer tests, and 80 Smash tests passed.
+The targeted quality variants check reported zero defects.
 
-The mixed Goblin fight still needs a review. The upper step gives
-Scout a place outside the bow's level lane.
+The upper step gives Scout a place outside the bow's level lane.
+
+## Paired fight
+
+The map revision `1070f2b` places the Frost Sword ahead of the
+Desert Skirmisher in `npc_review_frost_and_bow`. Scout crossed the
+room's west edge in both directions.
+
+With Scout at x335, the advancing cut hit on tick 87. The first
+arrow reached Scout on tick 101. In the counter take Scout jumped
+both threats and hit the Frost Sword on tick 136 at full health.
+The next arrow hit on tick 167 during Scout's recovery. In the full
+Hard trace, Scout defeated the Frost Sword on tick 287 and the
+Skirmisher on tick 575, with 47 of 60 HP left.
+
+The Medium capture confirms the first jump and counter. In the
+longer rendered attempt, Scout grabbed the lower ledge after the
+Frost Sword died. The Skirmisher stayed on the floor and survived
+that take. The Hard trace used these input intervals. Each interval
+includes both endpoints. Attack entries use the aim stick.
+
+| Input | Tick or interval |
+| --- | --- |
+| Right | 80–92, 338–409, 447–454, 548–554 |
+| Left | 249–263 |
+| Jump | 80–91, 250–260, 380–391, 447–455 |
+| Attack left | 119, 181, 270 |
+| Attack right | 410, 477, 558 |
 
 ## Reproduce
 
