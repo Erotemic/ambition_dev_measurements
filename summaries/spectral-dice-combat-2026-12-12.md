@@ -60,7 +60,25 @@ AMBITION_QUALITY_PROFILE=medium target/debug/capture_scene \
   --at-tick 83 --frames 31 --stride 2
 ```
 
-The east stationary start is `634.25,376`. For a west counter,
-hold right at tick 106, add jump at 116, release right at 122,
-release jump at 130, and press aim up and attack for one tick at
-132.
+The east stationary start is `634.25,376`. In the west fight
+recording, the hand reacts to the first three overhead hits and
+starts its death row by the sample at tick 366.
+
+```bash
+AMBITION_QUALITY_PROFILE=medium target/debug/capture_scene \
+  npc_review_dealers_hand player target/hand-win.png 864x486 \
+  --renderer plane --art-snapshot --player-at 324.25,376@1 \
+  --at-tick 82 --frames 92 --stride 4 \
+  --player-holds right@106 --player-holds right+jump@116 \
+  --player-holds jump@122 --player-holds none@130 \
+  --player-holds aim_up+attack@132 --player-holds none@133 \
+  --player-holds left@175 --player-holds left+jump@182 \
+  --player-holds jump@193 --player-holds none@196 \
+  --player-holds aim_up+attack@203 --player-holds none@204 \
+  --player-holds right@253 --player-holds right+jump@261 \
+  --player-holds jump@273 --player-holds none@277 \
+  --player-holds aim_up+attack@288 --player-holds none@289 \
+  --player-holds left+jump@331 --player-holds left@345 \
+  --player-holds none@346 --player-holds aim_up+attack@360 \
+  --player-holds none@361
+```
