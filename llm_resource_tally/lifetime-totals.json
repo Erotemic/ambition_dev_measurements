@@ -16,16 +16,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2026-12-15T05:06:45.389310+00:00",
-  "ledger_rows": 18200,
-  "commits_accounted": 17044,
-  "turns": 574277,
+  "through": "2026-12-15T13:24:15.682085+00:00",
+  "ledger_rows": 18203,
+  "commits_accounted": 17047,
+  "turns": 574526,
   "tokens": {
-    "input": 253424583,
-    "cache_write": 1204578762,
-    "cache_read": 198919105151,
-    "output": 406864322,
-    "billable_input": 200377108496
+    "input": 253425079,
+    "cache_write": 1205600286,
+    "cache_read": 199060409562,
+    "output": 407005662,
+    "billable_input": 200519434927
   },
   "by_model": {
     "claude-opus-4-8": {
@@ -113,10 +113,10 @@
       "output": 3918
     },
     "claude-opus-5-5": {
-      "input": 311282,
-      "cache_write": 428227174,
-      "cache_read": 47537662320,
-      "output": 110654118
+      "input": 311778,
+      "cache_write": 429248698,
+      "cache_read": 47678966731,
+      "output": 110795458
     },
     "claude-sonnet-5-5": {
       "input": 3802,
@@ -169,10 +169,10 @@
   },
   "by_activity": {
     "unlabeled": {
-      "input": 231028166,
-      "cache_write": 1076743956,
-      "cache_read": 184339625450,
-      "output": 361058474
+      "input": 231028662,
+      "cache_write": 1077765480,
+      "cache_read": 184480929861,
+      "output": 361199814
     },
     "backfill": {
       "input": 21552517,
@@ -213,10 +213,10 @@
   },
   "by_agent": {
     "claude-code": {
-      "input": 9561341,
-      "cache_write": 1204578762,
-      "cache_read": 172194072831,
-      "output": 345012472
+      "input": 9561837,
+      "cache_write": 1205600286,
+      "cache_read": 172335377242,
+      "output": 345153812
     },
     "codex": {
       "input": 243863242,
@@ -230,7 +230,7 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 25878195.6
+    "wall_clock_s": 25907998.1
   },
   "compaction_signals": {
     "events": 788,
