@@ -207,3 +207,56 @@ Alice crossed her portal at 31 and landed on 42. I placed a second
 body at the same start on 43. It crossed at 68. Bob rose above
 the platform but stayed at x = −10 and fell back below it. The
 trial did not test a steered recovery, a ceiling or interruption.
+
+## Grounded replies and steering
+
+I repeated the 50 px pressure trial. Before the change, Bob moved at
+about 658 px/s during the roll. The decision on tick 46 used the
+current gap. At the start of the strike, the expected positions of
+the target were 56 and 51 px behind Bob. Both were outside the lift.
+
+With a second check at the start of the strike, Bob used
+`pressure_release` on tick 48 from each side. The first reply
+still missed. From the left, `piston_charge` dealt 12 on tick 120.
+From the right, the dash attack dealt 9 on tick 196. Alice dealt
+10 and 4 in the same trials as before. This is one input sequence.
+
+I repeated the recovery from 90 px outside and 80 px below the
+platform. I held right from tick 1. Alice used the portal and landed
+on 42. Bob crossed the left edge on the rise and landed on 99.
+Neither fighter used a ledge hold.
+
+## Two residents
+
+I placed Alice at x = 455 and the player at 550 in `switch_lab`.
+Bob started on the left at 413 or on the right at 687. I sent
+`Challenged` to both residents. I selected the same challenger for
+each resident. This trial bypassed the call for help. The player
+had 60 health after the first step. The raptor started with 200.
+
+| Challenger | Health at tick 239 with Bob on the left | Health at tick 239 with Bob on the right |
+|---|---:|---:|
+| Raptor at x = 618 | 148 | 157 |
+| Player | 44 | 29 |
+
+When the raptor was the sole challenger, the player kept all 60
+health. In the player trial with both residents on the left, the
+centers of both residents were at x = 568 on tick 220. Review
+overlap during a jump before tuning how much space to leave.
+
+I added a second raptor at x = 356 and removed the first on tick
+120. With the default relations, both residents selected the
+challenger on tick 1. They lost the target on ticks 138 to 141 and
+selected no other target through 239. Only the first raptor had
+a personal grudge against it.
+
+With one-way hostility from NPCs to enemies set before the first
+step, the probe saw no fighter target. It could not distinguish
+an absent fighter brain from an empty observation. I repeated the
+trial with the same change on tick 40, after both had selected
+the challenger. Bob selected the second raptor on 55 from the
+left and 63 from the right. Alice switched on 138 in both trials.
+From the right, Bob selected the removed challenger again from
+127 to 139 in the delayed view. Both residents selected the
+second raptor at 239. The trace samples the target in the delayed
+view each tick. A sample does not imply a new input.
