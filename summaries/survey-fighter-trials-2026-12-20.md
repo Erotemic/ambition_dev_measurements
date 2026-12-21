@@ -967,3 +967,41 @@ nor the reaction. The second grab caught on 225.
 
 These are room positions. They do not give the two fighters
 equal space on each side. A catch does not guarantee a throw.
+
+## A launch between the decision and the press
+
+I repeated the Void trial at 60 Hz after the fighter started
+to check the selected grab at the time of the press. The fighter
+kept its normal observation delay.
+
+At 260 px the enemy queued a dash grab on tick 117. On 118
+the delayed view showed Scout moving away at 306 px/s. The
+enemy dropped the press and fired again on 134. At 240 ticks
+Scout had taken one damage instead of two. The second shot
+hit on 244 and the third on 380. Scout took seven damage in
+480 ticks. At 280 px the enemy caught Scout on 364, used a
+pummel and threw up. Scout took ten damage in 480 ticks.
+Neither run gives a hit rate.
+
+At 100, 190, 220 and 240 px to the right the first catches
+were still on ticks 54, 106, 110 and 191. With guard on,
+Scout was caught on 54 at 100 px and on 66 at 240 px from
+either side. I excluded a run that changed sessions during
+content reload and repeated it from the start.
+
+## Alice in the throwing lane
+
+The raid fixture can request rest before the wake scene ends.
+The wake scene then sent Alice into the workshop. The room was
+empty when the night scene checked for her. She arrived during
+the raid. With a skip the bomb hit Alice on the third sample
+of flight. The item contact record named Alice at x = 1173 px.
+Garrett stood at x = 1058 px. His health stayed at eight.
+The same contact occurred with and without rollback.
+
+With the rest check on the wake scene, Alice stayed away in
+the early rest trial. The bomb crossed the lane. Garrett had
+five health at release and one after the blast. In a second
+trial I let Alice arrive before requesting rest. She left the
+workshop on foot before the raid. I used the same skipped
+scene for this trial with rollback off.
