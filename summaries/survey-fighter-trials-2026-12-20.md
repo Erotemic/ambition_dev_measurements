@@ -486,3 +486,52 @@ at 419.73 on 66. In Bob's 100 px run the attacker landed at
 Alice also connected with Collision Dive on 127 from the 125 px
 start. Losses for the companions stayed the same in each run.
 The attacks moved the opponent but left it close to the companion.
+
+## Observed reach
+
+I repeated the eight runs at `c3125fe907`. On tick 30 of the 60 px
+run, Alice saw 94.06 px of reach for Blade Rise. The move box had
+given her 48 px. The new value uses the sprite strike at the size
+of the attacker. Bob changed targets later in the fight at 78 and
+100 px. First contact and companion loss stayed the same in each
+run. The companions lost 31 health in total.
+
+In a separate trial I increased the value of a grab and a safe
+approach during an attack on an ally. At 60 px Bob caught the idle
+opponent. Total loss stayed at 31. I discarded the change.
+
+## Rescue near a hazard
+
+At `c3125fe907` I put the helper at x = 310, the attacker at 410,
+the companion at 468 and the idle hostile at 237 in `switch_lab`.
+The attacker faced right. I used the four attack presses and 150 ticks
+from the spacing trial. For the passive control I omitted the challenge.
+The attacker had 60 health. In the finish trial I applied 59 damage
+before the first press. In a separate trial I added a 4 × 28 px hazard
+at y = 315. I measured clearance from the right edge of the attacker.
+
+The table gives hits on the companion and the tick of the attacker's
+death. I read the hits from `ResolvedBodyHit` and the cause and tick
+of death from `ActorDiedMessage`.
+
+| Condition | Alice helps | Bob helps |
+|---|---|---|
+| Passive, clear floor | 3 | 4 |
+| Active, clear floor | 4 | 4 |
+| Active, one health | 2, melee on 54 | 2, melee on 65 |
+| Passive, 5 px clearance | 3 | 4 |
+| Active, 5 px clearance | 3, hazard on 113 | 3, hazard on 130 |
+| Active, 18 px clearance | 4 | 4 |
+| Initial overlap of 6 px | 0, hazard on 0 | 0, hazard on 0 |
+
+Alice hit on 54 with Key Exchange. Bob hit on 65 with Piston Charge.
+The strike times stayed the same across the active trials with an
+initial gap. At 5 px the attacker still hit the companion on 90.
+The hazard killed the attacker at x = 419.73 with Alice and 424.27
+with Bob. A hit can give temporary protection against a hazard.
+Immediate contact with terrain is insufficient to predict defeat.
+
+At 5 px Bob prevented one hit relative to his passive control.
+Alice broke even. On clear floor Alice pushed the attacker far
+enough to hit both residents on 132. These are single runs.
+The results do not show that either fighter aimed for the hazard.
