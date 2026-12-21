@@ -439,3 +439,50 @@ Alice saw the attack on 20 and Bob on 23. At 78 px Alice had
 already selected the other target when the hit landed. At 125 px
 her dash hit on the same tick as the second hit on the companion.
 Do not count each contact as a rescue. These are individual runs.
+
+## Strike timing during a rescue
+
+I repeated the eight open floor runs above after `f6f46efeea`
+and `8fc66f1e25`. I used the same 150 ticks and the same four
+presses. The columns give the first hit on the attacker and
+the total health that the companion lost.
+
+| Initial distance | Alice hit | Companion loss | Bob hit | Companion loss |
+|---|---|---:|---|---:|
+| 60 px | 117, Key Exchange | 4 | 118, Piston Charge | 4 |
+| 78 px | 92, Key Exchange | 3 | 72, Piston Charge | 4 |
+| 100 px | 54, Key Exchange | 4 | 65, Piston Charge | 4 |
+| 125 px | 48, dash attack | 4 | 70, Piston Charge | 4 |
+
+I also tried the change to target selection alone. It kept the
+attacker in focus during recovery. Alice started Key Exchange on
+40 from the 100 px start. Her velocity was +640 px/s on 47.
+The AI pressed dodge on 48. Her velocity became −707 px/s. Her
+body and move still faced right. The AI saw its own phase as
+neutral. The passive hostile took 10 damage.
+
+With the strike clock and the change to burst selection, the
+same move kept +629 px/s on 48. The attacker took 10 damage
+on 54. The passive hostile took none in that exchange.
+
+The attacker took damage in eight runs. It had taken damage in
+five before the changes. The companion lost 31 health across
+the eight runs. It had lost 30. The attacker stayed within
+0.05 px of x = 410 in both sets. These runs show an improvement
+in contact. They do not show an improvement in protection or
+an escape by displacement.
+
+## Lift from the floor
+
+In the 100 px run, Key Exchange gave the attacker a velocity of
+(194.5, −73.7) px/s on 54. Hitstop kept that velocity through 63.
+On 64 the body rose but lost all side speed. The movement test
+reproduced this loss with a rising launch from rest on a floor.
+
+At `ba3f2efaf4` I repeated the eight trials. On 64 the attacker
+moved from x = 410 to 413.24 and kept the side speed. It landed
+at 419.73 on 66. In Bob's 100 px run the attacker landed at
+424.26 on 78. Both fighters hit the attacker in all four runs.
+Alice also connected with Collision Dive on 127 from the 125 px
+start. Losses for the companions stayed the same in each run.
+The attacks moved the opponent but left it close to the companion.
