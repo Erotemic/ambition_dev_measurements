@@ -851,3 +851,44 @@ I compared 32 frames per team at each of two camera distances.
 The 128 pairs had equal combat observations. The same fighter was
 caught on tick 8 in each pair of runs. The sound requests were
 equal. The comparison used the isolated cues at game speed.
+
+## Tether in the void
+
+I ran Magical Void Ledges at 60 Hz. I placed Scout on the floor
+near the Void Projectile Polygon at x = 4100. Tick 0 follows the
+first room step. With the old ability list the enemy opened with
+a boomerang at 100 px. With Grab in the list (`20c43bd11d`), the opening depended
+on distance.
+
+| Gap in px | First move | Result |
+|---|---|---|
+| 42 | Down tilt | No catch in 240 ticks |
+| 100, either side | Tether | Catch on 54. The gap closed to 36 px by 63. |
+| 190 | Charge shot | Dash grab on 99. Catch on 106. |
+| 280 | Charge shot | Two dash grabs missed. |
+
+A shield on the left did not stop the catch. On the right a jump
+or a dodge on tick 49 avoided it. The miss requested the spool cue.
+The catch also requested the grip cue on 54. A pummel requested a
+light impact on 66. The down throw requested a heavy swing on 79.
+
+I compared 44 Medium frames from tick 47 with the same camera at
+(4150, 500). Scout hid the jaws on contact. In `34d210a1a8` the
+jaws stay visible as they close and pull Scout to the caster.
+
+I set Scout's health on tick 40. Before `39f8c7aebf` both lethal
+moves left Scout at zero health through the end of the trial.
+The lethal pummel also kept the hold. The control shot killed
+Scout on 111 and Scout returned on 174.
+
+| Health | Result after repair | Return at full health |
+|---|---|---|
+| 1 | Pummel killed Scout and ended the hold on 67. | 130 |
+| 2 | Pummel left one point. Up throw released on 78 and killed on 79. | 142 |
+| 60 | Pummel on 67 and down throw on 80 each took one point. | No death |
+
+In a separate trial I gave Scout a hold on the enemy. I sent a
+pummel request for 100 damage. A scene limit kept one of seven
+health points. After I removed the limit, the next pummel killed
+the enemy and ended the hold. This trial checks damage reception.
+It does not test a player input.
