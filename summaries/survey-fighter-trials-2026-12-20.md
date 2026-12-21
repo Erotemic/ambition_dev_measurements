@@ -1033,3 +1033,29 @@ now faced left. Scout could hit both residents on the first
 swing. No hazard killed Scout. With all three floor layouts Bob
 took three hits and Alice took four. Bob delayed the fourth hit
 on Alice from tick 132 in the passive control to tick 147.
+
+## Dash and roll contact
+
+I used the Medium renderer at 60 ticks per second. Alice started
+35 px to the left of Bob. Bob stood still. I changed the stick
+direction every seven ticks for four intervals. Then I held
+right for 20 ticks, released for six and rolled right on tick 54.
+Both builds read the same match data with full resistance.
+
+| Movement | Crossings before the roll | First 48 pictures |
+| --- | --- | --- |
+| Previous | 5 on ticks 5, 8, 19, 22 and 33 | 8 landing, 6 walk, 28 turn and 6 run |
+| With `726f03f619` and `e9bef463b0` | 0 | 48 run with all eight frames |
+
+The minimum distance between centers before the roll was 22.4 px
+in the repeat. This was the sum of the two half widths. At both
+35 and 78 px of initial separation the roll took Alice past Bob
+on tick 56. I checked the row and cell that the renderer drew.
+A request for the run row alone did not prove that it appeared.
+
+I also watched two level eight CPUs for 1100 host updates. In
+the repeat each change of sides included a roll or an airborne
+fighter. In a separate 330 frame recording Alice still turned
+in place and during braking. Neither sample sets a rate for the
+cast. A 48 frame trial for each moving neutral special showed
+the tool or pole above the moving legs.
