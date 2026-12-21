@@ -912,3 +912,27 @@ At 240 px Scout was still in the air when the grab started.
 At 300 px the enemy fired twice and did not try a grab in 240
 ticks. These are the positions of the bodies at the start of
 the move. The trial did not record the brain's delayed sighting.
+
+## Throws through guard in both directions
+
+I used the Medium stage renderer from the claw alignment trial.
+The target held guard from tick 4 to 40. I used the [same offsets](#tether-throws)
+and pressed attack with a direction on 39. I recorded every tick
+through 95. I repeated each throw facing left and right.
+
+In all eight runs the target had guard on at the catch on tick 8.
+The hold kept the target 36 px ahead on the last tick before
+release. Each pair gave the same clip, damage and landing relative
+to the caster. The landing is the first grounded sample after
+release. The distance is between body centers on the horizontal axis.
+
+| Clip | Target | Damage | Release tick | Landing tick | Landing position |
+|---|---|---|---|---|---|
+| Forward | Alice | 8 | 45 | 56 | 67.8 px ahead |
+| Back | Bob | 9 | 46 | 78 | 28 px behind |
+| Up | Bob | 8 | 45 | 88 | 36 px ahead |
+| Down | Alice | 7 | 46 | 69 | 57.7 px ahead |
+
+Each run requested the spool on tick 0, the grip on 8 and one
+heavy swing at release. The paired video uses one set of these
+cues at game speed. It excludes the music and room mix.
