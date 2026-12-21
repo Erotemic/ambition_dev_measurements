@@ -1009,3 +1009,27 @@ The wound and departure checks passed. The last check requires
 a rewind. I repeated the full visit with rollback on. Alice
 left before the raid. The wound, departure and rewind checks
 all passed.
+
+## Direction after the first hit
+
+I repeated the 150 tick rescue with Scout at x = 410 and the
+companion at 468. The helper started at 310. I put the idle
+enemy at 237. Scout tried Blade Rise on ticks 4, 46, 88 and 130.
+On clear ground Bob hit Scout on tick 65. On tick 81 Bob saw
+recovery and rolled away. He hit the idle enemy on tick 112.
+Alice took hits on ticks 6, 48, 90 and 132.
+
+With the change in `0cdce52597`, Bob rolled past Scout and
+hit Scout from the right on tick 125. Scout moved from 424 to
+408. Alice was at 513. The last hit still reached her on tick
+144. The same sequence occurred with spikes 18 px away. At
+5 px the spikes killed Scout on tick 124. Alice took three
+hits. She took four in each passive control. With Alice as
+helper, Bob took three hits in all six trials. At 5 px Scout
+died on tick 113.
+
+I moved the helper to 510 and the idle enemy to 583. The helper
+now faced left. Scout could hit both residents on the first
+swing. No hazard killed Scout. With all three floor layouts Bob
+took three hits and Alice took four. Bob delayed the fourth hit
+on Alice from tick 132 in the passive control to tick 147.
