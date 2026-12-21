@@ -780,3 +780,74 @@ resolver reported `Ignored`. With shield input from tick 8 it reported
 `Blocked` on 10. The block added one `world.rock.hit` and no gong.
 These are requests before the audio mix. The room trial with an
 attacking player can have a different hurt box.
+
+## Aim during blade rise
+
+I repeated the clear floor trial in `switch_lab` with a new 60 Hz
+session for each run. I used the resident profile after a challenge.
+I sent attack on 20 and 56. The player started at x = 420 and had
+dodge and shield. I removed dash. Each run lasted 131 ticks.
+
+With Bob at x = 370, the first attack hit on 22. Bob started
+`bulkhead_drop` on 39. From tick 49 through 54 the right edge of
+the strike was at x = 410.68. The movement box started at 404.97.
+The published hurt box started at 411.28. The strike missed for
+its full active interval. The second blade hit on 58.
+
+I compared the first move before and after `74e4d1be75`. The
+distance in the table is positive if the resident started to the
+left of the player. The ticks in parentheses give first damage
+from that move to the player.
+
+| Resident | Distance in px | Before | After |
+|---|---|---|---|
+| Bob | 50, 55 | Bulkhead Drop missed | Piston Charge (49) |
+| Bob | −50 | Piston Charge (49) | Piston Charge (49) |
+| Bob | 46 | Grab and pummel (55) | Grab and pummel (55) |
+| Bob | 72 | Piston Charge (51) | Piston Charge (51) |
+| Alice | 46, 50, −50 | Challenge missed | Key Exchange (46) |
+| Alice | 55 | Key Exchange (46) | Key Exchange (46) |
+| Alice | 72 | Key Exchange (48) | Key Exchange (48) |
+
+I replaced the second attack with a dodge on 43 at 50 px on each
+side. The player evaded each lunge and took no damage in all four
+runs. With shield held from 0 through 119 and one attack input on
+20, both residents chose grab from each side. Alice started on 31
+and Bob on 39. Each used a pummel and a down throw.
+
+These are replies to one repeated input. Alice used the same opening
+at all five positions against the blade. The trial does not show how
+often she repeats it against a moving opponent. A single envelope
+can still include empty space between two hurt regions.
+
+## Retreat before the grab
+
+I repeated the Alice trial from x = 370. I moved the player to
+the right until tick 34 and pressed attack on 20. Only the first
+tick of movement changed.
+
+| Movement starts | First move from Alice | Result |
+|---|---|---|
+| 0 or 5 | One Time Pad on 55 | Hit on 68 or 70 |
+| 11 or 15 | Grab on 31 | Miss |
+| 20 | Grab on 31 | Pummel hit on 42 |
+| 25 | Key Exchange on 38 | Hit on 48 |
+
+On the tick 11 run, Alice was at x = 370 and the player at 509.7
+when the grab started. In the tick 20 run the player was at 421.4.
+The movement input also affected the player attack. The tick 11
+run used blade rise. The tick 20 run used a forward smash. Do not
+infer a reaction threshold from this comparison.
+
+## Claw position during the pull
+
+I compared the Medium group trial before and after `7b9ae2ace1`.
+The old tooth tips stopped at the captive's center. The gap was
+visible as Alice passed Bob. During the pull, the renderer now puts
+the center of the jaws at the capture point. The wrist stays fixed
+to the gauntlet.
+
+I compared 32 frames per team at each of two camera distances.
+The 128 pairs had equal combat observations. The same fighter was
+caught on tick 8 in each pair of runs. The sound requests were
+equal. The comparison used the isolated cues at game speed.
