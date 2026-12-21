@@ -1161,3 +1161,49 @@ applies to the Ambition room. Smash uses a different deadline.
 In the Void repeat against guard, the first tether caught
 Scout on ticks 66, 56 and 60 at 260, 100 and −240 px.
 At −240 px it took three catches to get a pummel and throw.
+
+## Escape during the throw
+
+I repeated the 60 Hz rescue from the left with Bob. I also
+put Scout 260 px from Projectile Polygon in the Void. I gave
+Scout a shield in the Void and held guard from tick 6. The
+presses below start on the first input tick after a catch.
+A delay of six ticks adds 0.10 s to that time.
+
+In `51dac581d4` the flat hold lasts 1.5 s. A press still counts
+for 0.2 s. The versus stage keeps 4 s. Smash keeps its damage
+curve. A module that sets its own hold time keeps that time.
+
+| Captor | Presses per second | Delay in ticks | First result after the pummel |
+|---|---:|---:|---|
+| Bob | 0 or 6 | 0 | Throw on 131 |
+| Bob | 10 | 0 | Escape on 130 |
+| Bob | 10 | 6 | Escape on 131 |
+| Bob | 10 | 12 | Throw on 131 |
+| Bob | 15 | 6 | Escape on 127 |
+| Bob | 20 | 0 | Escape on 118 |
+| Projectile Polygon | 0, 6 or 10 | 0 | Throw on 91 |
+| Projectile Polygon | 15 | 0 | Escape on 87 |
+| Projectile Polygon | 15 | 6 | Throw on 91 |
+| Projectile Polygon | 20 | 0 | Escape on 84 |
+
+Bob caught Scout on 100. The pummel hit on 112. With the
+shorter deadline alone the throw sound still played on 131
+after the escape on 130. With `016aa87b1b` the escape on 130
+or 131 set both reaction poses and played one escape sound.
+The next hit was Shim eight ticks later in both trials.
+
+Projectile Polygon cast on 59, caught on 66 and hit on 79.
+At 15 presses per second the throw started on 84. Scout broke
+free on 87. A jump or dash on 88 changed Scout's position by
+90. Without a struggle the heavy swing played on 91 and the
+throw hit on 92. I used the two sets of sound requests and
+the published bank for the comparison. The clip omits music
+and spatial effects.
+
+At 20 presses per second the escape came on the throw input
+tick. Before `016aa87b1b` that input started a down tilt.
+In the repeat the tilt did not start. With guard still up a
+new grab on 87 caught Scout on 92. A jump on 85 or 89 or a
+dash on 85 avoided the second grab. These scripted rates
+do not show how quickly a player can react.
