@@ -1005,3 +1005,7 @@ five health at release and one after the blast. In a second
 trial I let Alice arrive before requesting rest. She left the
 workshop on foot before the raid. I used the same skipped
 scene for this trial with rollback off.
+The wound and departure checks passed. The last check requires
+a rewind. I repeated the full visit with rollback on. Alice
+left before the raid. The wound, departure and rewind checks
+all passed.
