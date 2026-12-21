@@ -16,16 +16,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2026-12-20T23:31:46.862813+00:00",
-  "ledger_rows": 18662,
-  "commits_accounted": 17412,
-  "turns": 591166,
+  "through": "2026-12-21T00:27:03.857153+00:00",
+  "ledger_rows": 18667,
+  "commits_accounted": 17417,
+  "turns": 591535,
   "tokens": {
-    "input": 271794950,
+    "input": 272228221,
     "cache_write": 1217484170,
-    "cache_read": 203094168580,
-    "output": 413627277,
-    "billable_input": 204583447700
+    "cache_read": 203156493561,
+    "output": 413716261,
+    "billable_input": 204646205952
   },
   "by_model": {
     "claude-opus-4-8": {
@@ -143,10 +143,10 @@
       "output": 31950043
     },
     "gpt-6.2-sol": {
-      "input": 147395201,
+      "input": 147486623,
       "cache_write": 0,
-      "cache_read": 17985298003,
-      "output": 29183067
+      "cache_read": 18000955639,
+      "output": 29208320
     },
     "gpt-6.1-terra": {
       "input": 470634,
@@ -167,18 +167,18 @@
       "output": 97319
     },
     "gpt-6.3-astra": {
-      "input": 6558417,
+      "input": 6900266,
       "cache_write": 0,
-      "cache_read": 822451870,
-      "output": 1157819
+      "cache_read": 869119215,
+      "output": 1221550
     }
   },
   "by_activity": {
     "unlabeled": {
-      "input": 249398533,
+      "input": 249831804,
       "cache_write": 1089649364,
-      "cache_read": 188514688879,
-      "output": 367821429
+      "cache_read": 188577013860,
+      "output": 367910413
     },
     "backfill": {
       "input": 21552517,
@@ -225,10 +225,10 @@
       "output": 348485258
     },
     "codex": {
-      "input": 262223139,
+      "input": 262656410,
       "cache_write": 0,
-      "cache_read": 28951262693,
-      "output": 65142019
+      "cache_read": 29013587674,
+      "output": 65231003
     }
   },
   "server_tool_calls": {
@@ -236,7 +236,7 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 26478764.2
+    "wall_clock_s": 26491282.5
   },
   "compaction_signals": {
     "events": 797,
