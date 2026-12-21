@@ -753,3 +753,30 @@ Bob kept his first reply on the ground. He no longer rolled on
 
 The stage limits affected the risk score for the charge. These
 runs show replies in one room. They do not measure a hit rate.
+
+## Wrench contact on the floor
+
+I used the Medium software renderer at `2fbcdf619e` with the move
+data before and after `1ddfe76f69`. I gave Bob a down special against
+Scout. The view width was 320 px. The target offset on the vertical
+axis was 3.305 px. The inspector selected `bulkhead_drop`.
+
+At horizontal offsets of 45, 60 and 65 px, all 26 combat observations
+per trial were the same before and after the change. The strike was
+active on ticks 10 to 15. Scout took 12 damage at 45 and 60 px.
+The strike missed at 65 px. At tick 10 the strike ended at x = 279.34.
+The nearest edge of the published hurt box was at x = 280.28. The
+collision box extended to x = 273.97. The new stroke also missed at
+63 and 64 px. With Bob facing left at 45 px, Scout took 12 damage.
+
+The old move requested a shock wave and a landing puff on tick 10.
+Both supplied sound on a miss. The new move requested a heavy swing on
+5 and a brass spark at the wrench on 10. A hit added one metal gong.
+
+At 45 px Scout started above the floor and landed on tick 6. A shield
+input from tick 0 or 4 started an air dodge. The shield was visible
+on 10 but the body still had protection from the dodge. The damage
+resolver reported `Ignored`. With shield input from tick 8 it reported
+`Blocked` on 10. The block added one `world.rock.hit` and no gong.
+These are requests before the audio mix. The room trial with an
+attacking player can have a different hurt box.
