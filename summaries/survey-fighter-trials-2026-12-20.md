@@ -582,3 +582,53 @@ the partner's start to the challenger on tick 85. The gaps were
 84.9, 97.0 and 94.8 px in the same order on both sides. I kept
 the higher arc in `e93fca09a9` for the separation against Bob.
 The higher arc also gives the target more time in the air.
+
+## Struggle during grab recovery
+
+In a hosted Smash round I put a level 5 fighter opposite a
+guarding Alice on the main platform. I started Projectile Polygon
+72 px away and the others 34 px away. Alice pressed attack on
+the first tick after the catch and then every 10 or 6 ticks.
+The control had no attack input. I read the capture relation and
+damage at release. A throw can start and fail to hit.
+
+| Fighter | Catch tick | First pummel start before and after | Damage at 6 presses/s before and after | Damage at 10 presses/s before and after |
+|---|---:|---:|---:|---:|
+| Bob | 52 | 82 to 55 | 0 to 13 | 0 to 5 |
+| Projectile Polygon | 140 | After the sample to 149 | 0 to 11 | 0 to 4 |
+| Pugnacious Polygon, collar | 53 | 81 to 56 | 4 to 12 | 0 to 12 |
+
+The first pummel column uses the control. The first sample ended
+at tick 174. The repeat allowed 260 ticks. Alice as the attacker
+chose other moves. After the change each control and the slower
+struggle took a pummel and a throw. At the faster rate Bob and
+Projectile Polygon lost the captive after the pummel. The tether
+pulled for nine ticks. The pummel hit on 152. The down throw
+started on 158. At tick 165 the fast escape prevented the throw
+damage. The collar beat both rates in this sample. Check the
+approach and the miss when judging the cost of the collar.
+
+## A partner crosses the grip
+
+I repeated the shield challenge at 36 px on both sides in
+`switch_lab`. The partner started 65 px ahead of the resident.
+On tick 20 I set a patrol toward the resident at 90 or 155 px/s.
+The table gives the partner position relative to the resident
+along the facing axis. Positive values are in front. The two
+orientations gave the same choices and timing.
+
+| Captor | Patrol | Catch | Throw start | Partner at start | Release | Partner at release |
+|---|---|---:|---|---:|---:|---:|
+| Alice | Walk | 34 | Back on 48 | +28.7 | 56 | +23.4 |
+| Alice | Run | 34 | Up on 48 | +9.0 | 55 | −2.6 |
+| Bob | Walk | 49 | Up on 70 | −4.3 | 79 | −11.1 |
+| Bob | Run | 49 | Forward on 70 | −47.8 | 79 | −64.4 |
+
+When only the center set the side, Alice threw back toward
+the runner. The runner was 5 px behind her at release. With
+body widths in the comparison, Alice and Bob threw up during
+a crossing. I also repeated the walk with an attack press every
+six ticks during the hold. A raptor 70 px behind the resident
+started to fight on tick 28. On tick 56 Alice completed the
+throw and took a hit. Bob lost his grip before dealing damage
+on both sides. A faster grip still permits an interruption.
