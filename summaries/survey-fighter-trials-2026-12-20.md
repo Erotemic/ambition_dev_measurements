@@ -632,3 +632,50 @@ six ticks during the hold. A raptor 70 px behind the resident
 started to fight on tick 28. On tick 56 Alice completed the
 throw and took a hit. Bob lost his grip before dealing damage
 on both sides. A faster grip still permits an interruption.
+
+## Closing on a shield
+
+In Smash, level 5 Alice faced an Alice who held guard from the
+first tick. I used the same platform and initial facing as in the
+struggle trial. The first aerial used a sighting from before I
+moved the bodies. Compare the decisions after landing. Each row
+is one starting position with the same seed.
+
+At 46 px the first aerial left 73 px between centers. The first
+four sweeps hit guard on ticks 46, 76, 107 and 142. The guard had
+spent 46.5 points when an aerial hit the defender on tick 183.
+In the repeat the first two sweeps hit guard. Alice then walked
+into range. The gap was 44 px when she started the grab.
+
+| Initial gap | Grab | Start | Catch | First pummel hit | Down throw hit |
+|---|---|---:|---:|---:|---:|
+| 26 | Standing | 118 | 123 | 130 | 144 |
+| 34 | Running | 108 | 116 | 123 | 137 |
+| 38 | Running | 53 | 61 | 68 | 82 |
+| 46 | Standing | 118 | 123 | 130 | 144 |
+| 56 | Standing | 48 | 53 | 60 | 74 |
+
+At 46 px the pummel and throw did 8 damage against six and ten
+attack presses per second. At 15 and 20 presses per second the
+defender escaped with 3 damage. I also released guard and pressed
+attack every 26 ticks from the release. With release on tick 61
+or 85 the first counter hit on tick 74 or 98, as before. Release
+on tick 101 or 107 stopped the catch. These are input samples.
+They do not establish a player reaction time or a win rate.
+
+## Attack queued before the catch
+
+I repeated the 46 px guard trial. The defender released guard
+and pressed attack on tick 121. The guard release and the attack
+buffer each had 0.167 s left. Alice caught the defender on tick
+123. The guard release kept the press until the lock ended.
+At `e12fccad0d` the jab started on tick 132 during the hold.
+It hit Alice for 3 damage and ended the capture on tick 134.
+The defender made no other press during that hold.
+
+With move starts subject to the control hold, the buffer had
+0.150 s left on tick 132. It expired before the throw on tick
+144. No jab started in the hold. Starting the counter on tick
+113 or 117 also gave no hit in the hold. Starting on tick 107
+still hit Alice on tick 120 and stopped the catch. The defender
+could still make a new press after the release.
