@@ -260,3 +260,182 @@ From the right, Bob selected the removed challenger again from
 127 to 139 in the delayed view. Both residents selected the
 second raptor at 239. The trace samples the target in the delayed
 view each tick. A sample does not imply a new input.
+
+## Hostility before a challenge
+
+I repeated the two-raptor trial with faction hostility on tick 0,
+1 or 40. I recorded the brain, disposition and grudge. On tick 0
+before `e9d7941fbd`, both residents had a hostile disposition and
+a grudge but kept `StandStill`. Neither started a move in 240 ticks
+in either formation. A delay of one tick let both start as fighters.
+
+After the change with hostility on tick 0, both residents used
+`Fighter` at the first sample. Both selected a target on tick 1.
+Alice started `challenge` on 31 in both formations. Bob started
+`tap_test` on 44 from the left and `bob_dash_attack` on 44 from the
+right. Both selected the surviving raptor at 239.
+
+I also ran `the_party_drives_off_the_bear` with the normal controls.
+Scout, Alice and Bob all appeared in the bear's wound record. At
+retreat the bear had 77 health, Scout 54, Alice 10 and Bob 7.
+The bear had struck Scout. The test starts with the party at the
+gate. It does not measure travel to the encounter.
+
+## Recovery with an obstacle or a hit
+
+I repeated the steered recovery with a solid roof. Relative to the
+left edge and stage top, the roof went from (−165, −112) to (95, −92).
+The main platform began at (80, 300). Alice crossed the portal and
+landed on the roof. She ran off the right side and landed on the
+main platform at 110. Bob hit the underside. His vertical velocity
+changed from −554 px/s at 20 to +66 at 25. He caught the ledge at 43.
+Neither body overlapped the solid at the end of a step.
+
+I removed the roof. I put a second Alice 26 px to the left and
+started her jab with the recovery. In both trials the strike landed
+on tick 2. Playback of the recovery stopped on the same tick. Alice
+did not cross a portal. Bob did not rise. Neither reached support
+within 120 ticks with only right input after the first press.
+
+## One ranged press
+
+I ran a separate challenge in `switch_lab` for each character and
+grant set. Scout started at x = 550. Each resident started on the
+left. I held the projectile button from tick 18 through 20 and
+released on 21. Each sample lasted 125 ticks. I ran each case
+with the resident grants and with a shield added.
+
+Before `fe904a743f`, all eight trials at 280 and 360 px recorded
+one point of projectile damage to the resident. After the change
+the trials gave these results.
+
+| Fighter and distance | Resident grants | With shield |
+|---|---|---|
+| Alice 280 | Hit on 47 | Hit on 47 |
+| Bob 280 | Dodge on 47. No damage on 49. His aerial dealt 6 on 94. | Guard from 47 for 10 ticks. No damage. |
+| Alice 360 | Dodge on 49. No damage on 52. | Guard from 49 for 5 ticks. Hit on 56. |
+| Bob 360 | Hit on 60 | Hit on 60 |
+
+In the 160 px trial from either side, the change did not alter the
+reported actions or damage. Do not use the right starts at 280 and
+360 px. Those bodies went out of the world. The 150 ms prediction
+uses constant velocity and the shot center. It ignores friendly
+fire. It cannot predict a bounce or a change of direction.
+
+## Keyboard and pad timing
+
+A temporary test used the host input maps at 60 updates per second.
+I swapped the two characters between the keyboard and pad seats in
+Smash. I started Ambition as each character and repeated the sequence
+on each device. The pad and key events were synthetic. I read the
+ground state, velocity, facing and move instance after each update.
+
+I pressed right on 2 and released on 7. The pad used 45% travel.
+After ten updates the change was 1.8 to 4 px in Smash. The first
+keyboard seat was still landing when the sequence started. In
+Ambition the keyboard gave 18.6 px and the pad gave 7.3 px for both
+characters. I held full left on 26, reversed on 40 and released
+on 47. Both Smash fighters faced right on 43 and still moved left
+on release. In Ambition both turned on 40 and moved right on 41.
+
+I pressed jump on 70, released on 72 and pressed attack on 80,
+131 and 139. I held each attack for two updates. The keyboard
+used Z and X. The pad used East and South in Smash and South and
+West in Ambition. The results below agreed across both devices.
+
+| Game and body | Leaves ground | Aerial starts | Ground contact | Aerial playback ends | Jab starts | Next playback from press on 139 |
+|---|---:|---:|---:|---:|---:|---:|
+| Smash Alice | 72 | 80 | 105 | 105 | 131 | 148 |
+| Smash Bob | 72 | 80 | 102 | 102 | 131 | 148 |
+| Ambition Alice | 70 | 80 | 90 | 99 | 131 | 145 |
+| Ambition Bob | 70 | 80 | 90 | 102 | 131 | 148 |
+
+Alice played `entropy_pool` and `challenge`. Bob played
+`loose_bearing` and `tap_test`. The second jab had a new move
+instance in every trial. These ticks describe playback. The end
+of playback does not prove that a new attack is legal on that tick.
+
+## Tether throws
+
+I used the Medium stage in `moveset_render` with Projectile Polygon
+and a guard from ticks 4 to 40. The target offset was (82, 1.55)
+for Alice and (82, -1) for Bob. I pressed attack with a direction
+on tick 39. In both cases, back gave the forward clip and 8 damage.
+After `0a24290aa9`, back gave the back clip and 9 damage in both
+directions. The target stayed 36 px ahead until release.
+
+At `d907d3554f` I repeated the left-facing back throw on both
+targets. Alice landed to the right with 21 px between centers.
+Bob landed with 38 px. Facing right, Bob had 6 px of separation
+on tick 84 with the shallow angle and 38 px with the higher angle.
+The input stayed down after release. The captor took a step.
+
+In the four clean views the cast played at 0 and the catch at 8.
+The throw sound played at 50 for forward and up, at 51 for back
+and down. Forward sent Alice ahead for 8 damage. Up sent Bob
+straight up for 8. Down bounced Alice up and ahead for 7. Back
+sent Bob over the shoulder for 9. These are single exchanges.
+
+## Two threats
+
+In a temporary `switch_lab` test I challenged both residents with
+one raptor. I made both raptors hostile on tick 1. I removed the
+challenger on 120. The second raptor had a passive controller in
+one run and its normal controller in the other.
+
+When both observers stood on the left, both chose the second
+raptor. With one observer on each side, Alice chose the second
+raptor and Bob chose the challenger. Bob changed to the second
+on 141. This pattern held for both controllers. The primary
+body took no damage. There was no sustained attack to interrupt.
+
+## Attack on a companion
+
+I used the same room with one observer. I placed a passive companion
+at x = 579, the observer at 450, a passive hostile at 377 and the
+primary attacker at 550. Contact moved the actors apart. The
+observer had a grudge against the attacker. I compared no attack
+with a press every 42 ticks from tick 4. I recorded the choice in
+the delayed view each tick. The policy can make decisions less often.
+
+The first hit came on tick 6. Alice first selected the attacker
+on 20 with the press and on 34 without it. Bob did so on 23
+and 56. In the attack trial Alice saw startup on 20, neutral
+on 23 and startup again on 24. Her choice changed each time.
+After `d099726e79`, the same attack stayed visible. Alice chose
+the attacker from 20 through 48. Her side special started on
+40 and hit the passive hostile. Bob changed back to the passive
+hostile on 35 and selected the attacker again on 62.
+
+Neither observer interrupted the attacker in this repeat. In 150
+ticks the passive companion lost 5 health with Alice and 4 with
+Bob. This trial checks delayed recognition and distinguishes it
+from a successful intervention.
+
+## Spacing and rescue
+
+I repeated the press trial at four initial center distances. The
+passive hostile started to the left of the observer at 73% of
+that distance. At x = 550 the attacker and the companion straddled
+the breakable wall at 560. The attacker took damage from Alice
+at 78 px on tick 92 and from Bob at 125 px on tick 62. At 100 px
+Alice started `key_exchange` facing right on 40. Her center moved
+from 457 to 445 on 48. The left hostile lost 10 health. The trace
+does not attribute the change of direction to a collision.
+
+I moved the whole group 140 px left to put the attacker and the
+companion on the same side of the wall. Each row shows the first
+tick the attacker took damage and the health the companion lost
+in 150 ticks.
+
+| Initial distance | Alice hit | Companion loss | Bob hit | Companion loss |
+|---|---|---:|---|---:|
+| 60 px | None | 4 | None | 4 |
+| 78 px | 92, Key Exchange | 3 | 111, Loose Bearing | 4 |
+| 100 px | 140, Key Exchange | 3 | None | 4 |
+| 125 px | 48, dash attack | 4 | 63, Piston Charge | 4 |
+
+Alice saw the attack on 20 and Bob on 23. At 78 px Alice had
+already selected the other target when the hit landed. At 125 px
+her dash hit on the same tick as the second hit on the companion.
+Do not count each contact as a rescue. These are individual runs.
