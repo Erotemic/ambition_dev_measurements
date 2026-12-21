@@ -936,3 +936,34 @@ release. The distance is between body centers on the horizontal axis.
 Each run requested the spool on tick 0, the grip on 8 and one
 heavy swing at release. The paired video uses one set of these
 cues at game speed. It excludes the music and room mix.
+
+## A shot before a dash grab
+
+I repeated the Void room trial at 60 Hz. I placed Scout on
+each side of Projectile Polygon. I recorded the last sighting,
+the attack phase, the control request and the actual gap.
+
+At 280 px to the right, a shot hit Scout on tick 99. On
+tick 117 the enemy still saw a stationary Scout 195 px away.
+The gap after the step was 252 px. The grab on 118 missed.
+The last sighting also showed a shot that would cross Scout.
+With `8996687b6d` the enemy waited for a new sighting and fired
+again on 133. At 220 px a high shot crossed above Scout.
+The enemy still used the dash grab on 103 and caught on 110.
+
+At 240 px the enemy started a dash grab on 184. It saw
+its own state as neutral and jumped on 187. With `850b44cba3`
+it stayed on the ground and caught Scout on 191. At 260 px
+the first grab still missed. One sample showed neither the shot
+nor the reaction. The second grab caught on 225.
+
+| Initial gap | Scout to the right | Scout to the left |
+|---|---|---|
+| 100 px with guard | Catch on 54 | Catch on 54 |
+| 240 px with guard | Catch on 66 | Catch on 66 |
+| 240 px without guard | Catch on 191 | Two shots, no catch |
+| 260 px without guard | Catch on 225 | Two shots, no catch |
+| 280 px without guard | Two shots, no catch | Two shots, no catch |
+
+These are room positions. They do not give the two fighters
+equal space on each side. A catch does not guarantee a throw.
