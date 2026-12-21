@@ -535,3 +535,50 @@ At 5 px Bob prevented one hit relative to his passive control.
 Alice broke even. On clear floor Alice pushed the attacker far
 enough to hit both residents on 132. These are single runs.
 The results do not show that either fighter aimed for the hazard.
+
+## Throws near an ally
+
+In `switch_lab` a challenger at x = 410 held guard. I gave the
+challenger shield for this trial. Each resident started 36 px
+away, on the left or right. The passive partner stood 65 px ahead,
+65 px behind or 180 px ahead of the resident. An idle hostile
+stood at 160. The resident used the survey grants and the normal
+challenge response. I did not supply grab, pummel or throw input.
+
+In the first 12 runs each resident started a grab. Neither reached
+a pummel or a throw. Capture acquisition discarded the personal
+grudge that let a strike hit the challenger. At `189ea49cd8` I
+repeated all 12 runs. The first grab, pummel and throw started on
+31, 49 and 59 for Alice and 44, 68 and 85 for Bob. Both facings
+gave the same choices. Damage includes the pummel and stops at
+release.
+
+| Partner | First throw | Alice damage | Bob damage |
+|---|---|---:|---:|
+| 65 px ahead | Back | 11 | 16 |
+| 65 px behind | Forward | 10 | 15 |
+| 180 px ahead | Down | 8 | 13 |
+
+These runs check choice and execution against guard. The partner
+stood still. The challenger did not try to escape or attack again.
+
+## Alice back throw
+
+I used the Medium stage inspector. Alice stood 33 px from the
+other body. The vertical offset was 0 for Alice and −2.5 px for
+Bob. I asked for guard on 4 through 40 and a back attack on 39.
+The stick stayed down through release. The table gives the distance
+between body centers along the floor on tick 98. The throw did
+8 damage each time.
+
+| Local direction | Alice | Bob |
+|---|---:|---:|
+| (−1, −0.28) | 3.5 px | 12.5 px |
+| (−1, −0.82) | 15.5 px | 19.9 px |
+| (−1, −1.10) | 16.6 px | 28.7 px |
+
+In the room trial with the partner 65 px ahead, I measured from
+the partner's start to the challenger on tick 85. The gaps were
+84.9, 97.0 and 94.8 px in the same order on both sides. I kept
+the higher arc in `e93fca09a9` for the separation against Bob.
+The higher arc also gives the target more time in the air.
