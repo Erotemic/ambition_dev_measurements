@@ -1059,3 +1059,17 @@ fighter. In a separate 330 frame recording Alice still turned
 in place and during braking. Neither sample sets a rate for the
 cast. A 48 frame trial for each moving neutral special showed
 the tool or pole above the moving legs.
+
+## Sound and speech
+
+I recorded 330 frames at Medium with Alice and Bob under level
+eight CPU control. At tick 82 the two sides of Alice's down smash
+each requested the phase ripple sound. With `ec30b7b7fa` the
+request count fell from 32 to 31. All other cue names, ticks and
+their order matched. Frame 87 still showed both ripples. With
+`8aefb31bc2` Alice said “Too close!” in place of “Ow! What are
+you doing?”
+
+I mixed the requested cues at 60 ticks per second for review.
+This isolated mix omits music, position gain and playback variation.
+It cannot establish the balance of the live game.
