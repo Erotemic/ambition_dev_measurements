@@ -1113,3 +1113,51 @@ of 260, 100 and −240 px the first tether caught Scout on ticks
 66, 56 and 60. Each trial included a pummel and a throw. I also
 ran the four workshop raid tests and the check that the raiders
 wait for the last line. All five passed.
+
+## Bob's dash attack and the next opening
+
+I repeated the rescue at 60 Hz for 150 ticks. The helper started
+at x = 310 or 510. Scout stood at 410 and the companion at 468.
+Scout pressed attack every 42 ticks from tick 4.
+
+Bob hit on tick 55 from the left. He slid past Scout during
+recovery and took the next swing. In `9be18044bb` he stops at
+the end of the active interval. With this change alone he tried
+Shim on tick 100. Scout still had 0.217 s of protection.
+
+In `ddaaf8ae29` the fighter allows for the age of the observation
+and the time to contact. Bob caught Scout on tick 100. He hit
+with a pummel on 112, a down throw on 132 and Shim on 147.
+
+| Floor | Hits on Alice before and after | Hits on Bob before and after |
+|---|---|---|
+| Clear or spikes at 18 px | 4 → 3 | 1 → 0 |
+| Spikes at 5 px | 3 → 3 | 1 → 0 |
+
+Scout died on tick 114 near the spikes at 5 px. From the right
+Alice still took four hits and Bob took three on each floor.
+With Alice as helper the number of hits on each resident stayed
+the same. Alice got one more hit on Scout from the right.
+
+In the Medium moveset render Alice stood 72 px away. The
+wrench hit on tick 5 in both runs. Bob stopped at x = 358.1
+instead of 408.4. The swing started on tick 1. A metal sound
+replaced the common hit sound on tick 5. At 170 px only the
+swing played. I checked the cue requests and sampled frames.
+The comparison clip uses the isolated sounds at their request
+times. It does not measure the game mix.
+
+**Scout's reply.** I omitted the third attack on tick 88.
+With no reply Bob caught Scout on 97. A jump or a dash on 94
+avoided the catch. A jump on 99 gave escape credit. Blade Rise
+on 94 let Bob catch Scout on 101.
+
+I restored the attack on 88 and sent attack presses during the
+hold at 6, 10 and 20 per second. Bob threw Scout in each trial.
+At the highest rate the hold clock showed 0.517 s and the 11
+presses gave 2.2 s of credit. The deadline was 4 s. This result
+applies to the Ambition room. Smash uses a different deadline.
+
+In the Void repeat against guard, the first tether caught
+Scout on ticks 66, 56 and 60 at 260, 100 and −240 px.
+At −240 px it took three catches to get a pummel and throw.
