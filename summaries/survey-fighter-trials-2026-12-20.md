@@ -718,3 +718,38 @@ front of Projectile Polygon at the grip.
 The comparison used the sound requests from the frames at game
 speed. The slow replay was silent. This check did not include
 the full sound mix or a physical controller.
+
+## Bob under pressure on clear floor
+
+I started a new 60 Hz session in `switch_lab` for each input.
+I placed the player at x = 420 and Bob at 370 or 470. I gave
+the player dodge and removed dash for the comparison. I checked
+the position and evasion state after each press. I challenged
+Bob with his resident abilities and pressed attack on tick 20.
+The blade hit Bob on tick 22. I recorded 131 ticks per run.
+
+Before the change, Bob rolled through the player on ticks 42
+to 54 and started a grab on 59. A second blade press on 56 missed
+unless the player turned on 55. After a turn, the blade hit Bob
+on 58. A turn on 59 and a press on 60 interrupted the grab on 62.
+
+When the player rolled through Bob on 56, the grab missed. Bob
+started a wrench swing on 94 and chose a short hop on 97 during
+startup. On 100 his center was 41 px above the player. With
+the jump removed he stayed on the floor but still missed. The
+attack press increased the gap from 68 to 75 px by tick 100.
+
+With the recoil forecast and the check for an expired strike,
+Bob kept his first reply on the ground. He no longer rolled on
+42. The same player inputs then gave different results.
+
+| Bob starts | Player action | Result |
+|---|---|---|
+| Left | Wait | The slam on 39 missed. Bob started the rivet gun on 113. |
+| Left | Attack again on 56 | The blade hit on 58. Bob hit back with the charge on 129. |
+| Left | Roll on 56 and dodge again on 92 or 100 | Both presses started evasion. Bob pursued and started the rivet gun on 113. |
+| Right | Wait or try to dodge on 56 | The charge hit on 49 for 12. The late press gave no evade on 56. |
+| Right | Roll left on 43 | The charge missed. Bob rolled on 67 and started the rivet gun on 93. |
+
+The stage limits affected the risk score for the charge. These
+runs show replies in one room. They do not measure a hit rate.
