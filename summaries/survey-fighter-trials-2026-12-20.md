@@ -892,3 +892,23 @@ pummel request for 100 damage. A scene limit kept one of seven
 health points. After I removed the limit, the next pummel killed
 the enemy and ended the hold. This trial checks damage reception.
 It does not test a player input.
+
+### Tether timing and the first shot
+
+At 100 px I tried a jump and a dodge in separate runs. Either
+input on tick 53 or 54 stopped the first catch. On 55 both inputs
+came too late. The first sound was on 49. These trials establish
+the input order. They do not show that a person can read the cast
+in time.
+
+At 160 px the standing grab still caught Scout. At 170, 180, 190,
+200 and 220 px the enemy opened with a shot. The first dash grab
+started at a gap of 133 to 169 px. It caught Scout before the
+shot did any damage.
+
+At 240, 260 and 280 px the shot hit first. The first dash grab
+then started at a gap of 230, 245 and 248 px. All three missed.
+At 240 px Scout was still in the air when the grab started.
+At 300 px the enemy fired twice and did not try a grab in 240
+ticks. These are the positions of the bodies at the start of
+the move. The trial did not record the brain's delayed sighting.
