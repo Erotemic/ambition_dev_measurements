@@ -1073,3 +1073,43 @@ you doing?”
 I mixed the requested cues at 60 ticks per second for review.
 This isolated mix omits music, position gain and playback variation.
 It cannot establish the balance of the live game.
+
+## Approach during a rescue
+
+I repeated the 150 tick trial with each helper on each side.
+I kept the clear floor and the two spike positions. The table
+shows contact ticks on clear ground. The reference is the
+[previous trial](#direction-after-the-first-hit).
+
+| Helper and start | Hits on Scout before | Hits on Scout after | Hits on companion before / after | Hits on helper before / after |
+| --- | --- | --- | --- | --- |
+| Alice at 310 | 54, 120 | 48, 113 | 3 / 3 | 0 / 1 |
+| Bob at 310 | 65, 125 | 55 | 4 / 4 | 0 / 1 |
+| Alice at 510 | 91 | 91 | 3 / 3 | 4 / 4 |
+| Bob at 510 | 129 | 129 | 4 / 4 | 3 / 3 |
+
+Bob chose to approach but stopped at x = 314.5. He tried to
+prepare Piston Charge three times before the first permitted
+press. With `87f539f4cb` he kept moving and used the dash attack.
+Alice hit Scout on the same tick that Scout hit Bob.
+With `0b6abca2e7` Alice continued the lunge on tick 63. She
+stayed on Scout and took the swing on tick 132 herself.
+
+Bob had no spot dodge. On tick 106 a neutral press rolled
+left with his facing. I tried a roll away from the attack.
+From the right start Bob then missed his only counter. In
+`8066489a6b` he aimed through the attack. His input and travel
+both went left on tick 106 from the left start. From the right
+start he hit Scout on tick 129 again.
+
+Spikes at 18 px gave the clear floor result. With spikes at
+5 px and the helper at 310, Scout died on tick 107 with Alice
+and 114 with Bob. Both companions took three hits. From 510
+the spikes did not kill Scout. Earlier contact alone did not
+reduce companion loss. Check the risk to both residents.
+
+In three separate Void trials, Scout held a shield. At offsets
+of 260, 100 and −240 px the first tether caught Scout on ticks
+66, 56 and 60. Each trial included a pummel and a throw. I also
+ran the four workshop raid tests and the check that the raiders
+wait for the last line. All five passed.
