@@ -699,3 +699,22 @@ point as the cast advances. The first frame of the pull started
 at the same endpoint. The line ended at the grip on tick 21.
 This trial measured body positions and animation state. It did
 not measure how well a player could see the claw behind a crowd.
+
+## Claw visibility in a group
+
+I repeated the team change with the Medium preset. I put Bob
+65 px ahead of Projectile Polygon and Alice 120 px ahead.
+Both stood still. I pressed grab on tick 0 and selected a back
+throw on tick 19. I compared 32 frames for each team at the
+stage camera distance and in a close view.
+
+The claw caught Alice on tick 8 when Bob was an ally. On tick
+14 Bob covered almost all of Alice. Her name and the tip of a
+boot were visible. With the new draw order I could see her
+face, coat and boots as she passed Bob. The claw stayed in
+front of her. When Bob was an opponent, I could see him in
+front of Projectile Polygon at the grip.
+
+The comparison used the sound requests from the frames at game
+speed. The slow replay was silent. This check did not include
+the full sound mix or a physical controller.
