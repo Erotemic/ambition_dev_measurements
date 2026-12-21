@@ -679,3 +679,23 @@ With move starts subject to the control hold, the buffer had
 113 or 117 also gave no hit in the hold. Starting on tick 107
 still hit Alice on tick 120 and stopped the catch. The defender
 could still make a new press after the release.
+
+## Tether through a group
+
+In a hosted Smash round I placed Bob 65 px ahead of Projectile
+Polygon and Alice 120 px ahead. All three stood on the same
+platform. I stopped the two CPU controllers and pressed grab on
+tick 4. I changed Bob's team and repeated both ways. I read the
+endpoint from the animation facts and the hold from the captive.
+
+| Bob's team | Aim on ticks 4 to 11 | Catch on tick 12 | Position on tick 21 |
+|---|---:|---|---|
+| Projectile Polygon | 120 px | Alice | Alice at 36 px, Bob at 65 px |
+| Alice | 65 px | Bob | Bob at 36 px, Alice at 120 px |
+
+Both facings gave the same result. The endpoint is the aim of
+the cast. The renderer moves the claw from the wrist toward that
+point as the cast advances. The first frame of the pull started
+at the same endpoint. The line ended at the grip on tick 21.
+This trial measured body positions and animation state. It did
+not measure how well a player could see the claw behind a crowd.
