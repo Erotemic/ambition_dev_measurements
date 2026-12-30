@@ -16,16 +16,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2026-12-25T01:09:46.849905+00:00",
-  "ledger_rows": 19261,
-  "commits_accounted": 17877,
-  "turns": 610371,
+  "through": "2026-12-30T15:26:33.337817+00:00",
+  "ledger_rows": 22657,
+  "commits_accounted": 20710,
+  "turns": 743998,
   "tokens": {
-    "input": 284712144,
-    "cache_write": 1251938988,
-    "cache_read": 207447679772,
-    "output": 424157910,
-    "billable_input": 208984330904
+    "input": 295468098,
+    "cache_write": 1791940910,
+    "cache_read": 243793137193,
+    "output": 521060189,
+    "billable_input": 245880546201
   },
   "by_model": {
     "claude-opus-4-8": {
@@ -113,10 +113,10 @@
       "output": 3918
     },
     "claude-opus-5-5": {
-      "input": 326196,
-      "cache_write": 444305730,
-      "cache_read": 50252165335,
-      "output": 115262029
+      "input": 536055,
+      "cache_write": 671653805,
+      "cache_read": 77077010058,
+      "output": 182146840
     },
     "claude-sonnet-5-5": {
       "input": 3802,
@@ -137,16 +137,16 @@
       "output": 20531
     },
     "gpt-6.1-sol": {
-      "input": 78568865,
+      "input": 78573177,
       "cache_write": 0,
-      "cache_read": 9142367616,
-      "output": 31950043
+      "cache_read": 9144263680,
+      "output": 31952680
     },
     "gpt-6.2-sol": {
-      "input": 148958530,
+      "input": 148968393,
       "cache_write": 0,
-      "cache_read": 18110017104,
-      "output": 29338241
+      "cache_read": 18113307984,
+      "output": 29341458
     },
     "gpt-6.1-terra": {
       "input": 470634,
@@ -155,10 +155,10 @@
       "output": 135715
     },
     "claude-haiku-5-5": {
-      "input": 100,
-      "cache_write": 262862,
-      "cache_read": 2532618,
-      "output": 50653
+      "input": 104,
+      "cache_write": 279104,
+      "cache_read": 2536172,
+      "output": 52331
     },
     "qwen4-35b-a3b-unsloth-iq4-xs-196k-q8-eager-vision": {
       "input": 390995,
@@ -167,24 +167,30 @@
       "output": 97319
     },
     "gpt-6.3-astra": {
-      "input": 17895716,
+      "input": 28380586,
       "cache_write": 0,
-      "cache_read": 2258543591,
-      "output": 3253620
+      "cache_read": 3612794976,
+      "output": 5331765
     },
     "claude-opus-5-6": {
-      "input": 12074,
-      "cache_write": 31176498,
-      "cache_read": 2026026903,
-      "output": 7125529
+      "input": 57302,
+      "cache_write": 341753808,
+      "cache_read": 9934654515,
+      "output": 34290967
+    },
+    "claude-fable-5-2": {
+      "input": 1818,
+      "cache_write": 2060295,
+      "cache_read": 252543203,
+      "output": 766353
     }
   },
   "by_activity": {
     "unlabeled": {
-      "input": 262315727,
-      "cache_write": 1124104182,
-      "cache_read": 192868200071,
-      "output": 378352062
+      "input": 273071681,
+      "cache_write": 1664106104,
+      "cache_read": 229213657492,
+      "output": 475254341
     },
     "backfill": {
       "input": 21552517,
@@ -225,16 +231,16 @@
   },
   "by_agent": {
     "claude-code": {
-      "input": 9588377,
-      "cache_write": 1251938988,
-      "cache_read": 176935606257,
-      "output": 356764916
+      "input": 9845286,
+      "cache_write": 1791940910,
+      "cache_read": 211921625349,
+      "output": 451583196
     },
     "codex": {
-      "input": 275123767,
+      "input": 285622812,
       "cache_write": 0,
-      "cache_read": 30512073515,
-      "output": 67392994
+      "cache_read": 31871511844,
+      "output": 69476993
     }
   },
   "server_tool_calls": {
@@ -242,12 +248,12 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 27639475.2
+    "wall_clock_s": 36154960.6
   },
   "compaction_signals": {
-    "events": 848,
-    "peak_context_tokens": 537765907,
-    "summary_chars": 14837202
+    "events": 1379,
+    "peak_context_tokens": 799315830,
+    "summary_chars": 22470085
   },
   "modeled_post_hoc": "inference_seconds, energy_kwh, carbon_gco2e, usd — derived from the measurements above by `estimate`; not stored here."
 }
