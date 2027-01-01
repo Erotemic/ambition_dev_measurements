@@ -16,16 +16,16 @@
     "non_committing_work": "requires_reconcile",
     "compaction_usage": "measured_signals_only_when_runtime_omits_usage"
   },
-  "through": "2027-01-01T21:58:41.609239+00:00",
-  "ledger_rows": 22836,
-  "commits_accounted": 20883,
-  "turns": 751938,
+  "through": "2027-01-01T22:10:33.384800+00:00",
+  "ledger_rows": 22839,
+  "commits_accounted": 20885,
+  "turns": 751995,
   "tokens": {
-    "input": 301975009,
-    "cache_write": 1793108028,
-    "cache_read": 244911328623,
-    "output": 522740927,
-    "billable_input": 247006411660
+    "input": 302044030,
+    "cache_write": 1793111472,
+    "cache_read": 244916339676,
+    "output": 522759695,
+    "billable_input": 247011495178
   },
   "by_model": {
     "claude-opus-4-8": {
@@ -167,16 +167,16 @@
       "output": 97319
     },
     "gpt-6.3-astra": {
-      "input": 34887149,
+      "input": 34956162,
       "cache_write": 0,
-      "cache_read": 4690535402,
-      "output": 6808239
+      "cache_read": 4694916643,
+      "output": 6825599
     },
     "claude-opus-5-6": {
-      "input": 57650,
-      "cache_write": 342920926,
-      "cache_read": 9975105519,
-      "output": 34495231
+      "input": 57658,
+      "cache_write": 342924370,
+      "cache_read": 9975735331,
+      "output": 34496639
     },
     "claude-fable-5-2": {
       "input": 1818,
@@ -187,10 +187,10 @@
   },
   "by_activity": {
     "unlabeled": {
-      "input": 279578592,
-      "cache_write": 1665273222,
-      "cache_read": 230331848922,
-      "output": 476935079
+      "input": 279647613,
+      "cache_write": 1665276666,
+      "cache_read": 230336859975,
+      "output": 476953847
     },
     "backfill": {
       "input": 21552517,
@@ -231,16 +231,16 @@
   },
   "by_agent": {
     "claude-code": {
-      "input": 9845634,
-      "cache_write": 1793108028,
-      "cache_read": 211962076353,
-      "output": 451787460
+      "input": 9845642,
+      "cache_write": 1793111472,
+      "cache_read": 211962706165,
+      "output": 451788868
     },
     "codex": {
-      "input": 292129375,
+      "input": 292198388,
       "cache_write": 0,
-      "cache_read": 32949252270,
-      "output": 70953467
+      "cache_read": 32953633511,
+      "output": 70970827
     }
   },
   "server_tool_calls": {
@@ -248,7 +248,7 @@
     "web_fetch": 0
   },
   "time": {
-    "wall_clock_s": 36452631.3
+    "wall_clock_s": 36453320.5
   },
   "compaction_signals": {
     "events": 1381,
