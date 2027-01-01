@@ -20,4 +20,4 @@ The pair needs room for a vertical escape or a step toward the caster.
 The Sandbox floor and platforms kept both routes open. The ward and
 blade remained visible when both were active.
 
-[Reproduce the clear](../../../docs/planning/game/goblin-combat-progression.md#cave-dagger-and-goblin-shaman-together).
+Reproduce the clear (`git show 6509983423^:docs/planning/game/goblin-combat-progression.md` in Ambition).

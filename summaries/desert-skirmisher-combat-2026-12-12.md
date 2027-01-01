@@ -62,7 +62,7 @@ includes both endpoints. Attack entries use the aim stick.
 
 ## Reproduce
 
-Use the full clear input on the [Goblin combat progression page](../../../docs/planning/game/goblin-combat-progression.md#desert-skirmisher).
+Use the full clear input on the Goblin combat progression page (`git show 6509983423^:docs/planning/game/goblin-combat-progression.md` in Ambition).
 To reproduce the crossing case, start Scout at `520,376@1`, hold
 `left@34`, and release at tick 62. Capture ticks 50 through 63 with
 `--stride 1 --art-snapshot`.

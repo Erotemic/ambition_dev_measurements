@@ -34,5 +34,5 @@ The app check passed. The renderer checks passed for the Goblin
 parts and effects, and the two changed quality products passed
 their freshness checks.
 
-Use the [clear inputs](../../../docs/planning/game/goblin-combat-progression.md#goblin-shaman)
+Use the clear inputs (`git show 6509983423^:docs/planning/game/goblin-combat-progression.md` in Ambition)
 to repeat the recorded fight.

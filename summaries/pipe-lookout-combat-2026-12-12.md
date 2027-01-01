@@ -23,4 +23,4 @@ thrust region on the point. The map comparison found the character
 and controller changes at the same placement. It found no terrain
 changes. The fight uses the ordinary native melee controller.
 
-[Reproduce the clear](../../../docs/planning/game/goblin-combat-progression.md#pipe-lookout).
+Reproduce the clear (`git show 6509983423^:docs/planning/game/goblin-combat-progression.md` in Ambition).
