@@ -14,5 +14,5 @@ Jean-Claude were close for 186 samples. Neither attacked in these
 samples. The longest run can include more than one pair.
 
 The road check took 5518 ticks with or without the party. At least
-three companions were in the same room and within the 480 by 270
-rectangle for 4026 ticks. This check removes enemies on the road.
+three companions were in the same room and within 480 pixels horizontally and 270
+vertically for 4026 ticks. This check removes enemies on the road.
