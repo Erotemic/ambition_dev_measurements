@@ -16,3 +16,11 @@ samples. The longest run can include more than one pair.
 The road check took 5518 ticks with or without the party. At least
 three companions were in the same room and within 480 pixels horizontally and 270
 vertically for 4026 ticks. This check removes enemies on the road.
+
+At `deddff6f26` the joined expedition reached the seam at tick 5553.
+Use the same start and the same walking controls as
+`company_costs_no_time_on_the_road_to_the_seam`. Start with the party.
+Keep the rats, spiders and salt elementals alive. The door starts open
+and the slug is clear in both runs. The adaptive walker decides each
+press again. This measures the trip, including the changes to slope
+travel. It does not isolate the cost of combat.
